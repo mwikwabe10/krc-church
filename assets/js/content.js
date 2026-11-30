@@ -1,0 +1,268 @@
+/* =====================================================================
+   CHURCH CONTENT. This is the only file you need to edit for day-to-day
+   updates. Open it with Notepad, change the text between the quotes,
+   save, and upload it again. Keep the quotes and commas.
+   ===================================================================== */
+window.CHURCH = {
+  phone: "0726274400",
+  phoneInternational: "254726274400",
+  email: "info@kenyaredeemedchurchriruta.co.ke",
+
+  /* Weekly services. day: 0 = Sunday ... 6 = Saturday. Times use 24-hour clock. */
+  services: [
+    { name: "1st Celebration & Discipleship", day: 0, start: "08:00", end: "10:15", text: "Intercessory prayer, Bible study classes and morning worship." },
+    { name: "2nd Family Oasis Service",       day: 0, start: "10:30", end: "13:00", text: "Praise and worship, Children’s Church and the Word." },
+    { name: "Wednesday Prayer & Word",        day: 3, start: "17:30", end: "19:30", text: "Midweek renewal, fellowship and prayer." }
+  ],
+
+  /* GIVING. Type the numbers between the quotes. Empty numbers show "to be added".
+     Have the treasurer check every digit, then send a small test payment. */
+  giving: {
+    paybill: "",          // church M-Pesa Paybill (business number)
+    paybillName: "",      // the name M-Pesa shows before you enter your PIN
+    till: "",             // optional Buy Goods till number
+    purposes: [           // "account" is what the giver types as the account number
+      { label: "Tithe",         account: "TITHE" },
+      { label: "Offering",      account: "OFFERING" },
+      { label: "Building fund", account: "BUILDING" },
+      { label: "Missions",      account: "MISSIONS" }
+    ],
+    bank: { name: "", branch: "", accountName: "", accountNumber: "" }
+  },
+
+  /* Optional separate Paybills. Leave empty to hide. */
+  academyPaybill: { paybill: "", account: "" },
+  saccoPaybill:   { paybill: "", account: "" },
+
+  /* LIVE STREAM AND SOCIAL LINKS */
+  facebookPage: "https://www.facebook.com/p/Kenya-Redeemed-Church-Riruta-Oasis-of-Life-100071130693009/",
+  youtubeChannel: "",     // e.g. "https://www.youtube.com/@YourChannel"
+  live: {
+    youtubeVideo: "",     // link of today's YouTube live video
+    youtubeChannelId: "", // OR the channel ID starting "UC..." (shows whatever is live)
+    facebookVideo: ""     // link of today's Facebook live video
+  },
+
+  /* SERMONS. Newest first. Copy one line, remove the // and fill it in.
+     url can be a YouTube or Facebook video link. date is YYYY-MM-DD. */
+  sermons: [
+    // { title: "Message title", speaker: "Preacher's name", date: "2026-11-29", series: "Series name", url: "https://www.youtube.com/watch?v=XXXXXXXXXXX" },
+  ],
+
+  /* PHOTO LINKS: paste a direct image link between the quotes for any photo.
+     A link here is used instead of a file in assets/photos. Leave "" to skip.
+     The link must open the picture itself (usually ends in .jpg/.png/.webp). */
+  photoUrls: {
+
+    // about.html
+    "about-church": "",   // Our church
+    "associate-pastor-1": "",   // Associate Pastor 1
+    "associate-pastor-2": "",   // Associate Pastor 2
+    "associate-pastor-3": "",   // Associate Pastor 3
+    "associate-pastor-4": "",   // Associate Pastor 4
+    "elder-1": "",   // Elder 1
+    "elder-2": "",   // Elder 2
+    "elder-3": "",   // Elder 3
+    "elder-4": "",   // Elder 4
+    "rev-1": "",   // Reverend
+    "senior-elder-1": "",   // Senior Elder 1
+    "senior-elder-2": "",   // Senior Elder 2
+    "senior-elder-3": "",   // Senior Elder 3
+    "senior-elder-4": "",   // Senior Elder 4
+    "senior-pastor-1": "",   // Senior Pastor 1
+    "senior-pastor-2": "",   // Senior Pastor 2
+
+    // academy-admissions.html
+    "academy-admissions": "",   // Pupils at school
+
+    // academy.html
+    "academy-activities-1": "",   // Activity 1
+    "academy-activities-2": "",   // Activity 2
+    "academy-activities-3": "",   // Activity 3
+    "academy-activities-4": "",   // Activity 4
+    "academy-classroom-1": "",   // Classroom 1
+    "academy-classroom-2": "",   // Classroom 2
+    "academy-classroom-3": "",   // Classroom 3
+    "academy-classroom-4": "",   // Classroom 4
+    "academy-early-years": "",   // Early years
+    "academy-events-1": "",   // School event 1
+    "academy-events-2": "",   // School event 2
+    "academy-events-3": "",   // School event 3
+    "academy-events-4": "",   // School event 4
+    "academy-facilities-1": "",   // Facility 1
+    "academy-facilities-2": "",   // Facility 2
+    "academy-facilities-3": "",   // Facility 3
+    "academy-facilities-4": "",   // Facility 4
+    "academy-primary": "",   // Primary school
+
+    // contact.html
+    "contact-church": "",   // Church entrance
+
+    // gallery.html
+    "academy-1": "",   // Krevia Academy 1
+    "academy-10": "",   // Krevia Academy 10
+    "academy-11": "",   // Krevia Academy 11
+    "academy-12": "",   // Krevia Academy 12
+    "academy-2": "",   // Krevia Academy 2
+    "academy-3": "",   // Krevia Academy 3
+    "academy-4": "",   // Krevia Academy 4
+    "academy-5": "",   // Krevia Academy 5
+    "academy-6": "",   // Krevia Academy 6
+    "academy-7": "",   // Krevia Academy 7
+    "academy-8": "",   // Krevia Academy 8
+    "academy-9": "",   // Krevia Academy 9
+    "church-10": "",   // Church building and family 10
+    "church-11": "",   // Church building and family 11
+    "church-12": "",   // Church building and family 12
+    "church-5": "",   // Church building and family 5
+    "church-6": "",   // Church building and family 6
+    "church-7": "",   // Church building and family 7
+    "church-8": "",   // Church building and family 8
+    "church-9": "",   // Church building and family 9
+    "events-1": "",   // Conferences and events 1
+    "events-10": "",   // Conferences and events 10
+    "events-11": "",   // Conferences and events 11
+    "events-12": "",   // Conferences and events 12
+    "events-2": "",   // Conferences and events 2
+    "events-3": "",   // Conferences and events 3
+    "events-4": "",   // Conferences and events 4
+    "events-5": "",   // Conferences and events 5
+    "events-6": "",   // Conferences and events 6
+    "events-7": "",   // Conferences and events 7
+    "events-8": "",   // Conferences and events 8
+    "events-9": "",   // Conferences and events 9
+    "outreach-1": "",   // Community outreach 1
+    "outreach-2": "",   // Community outreach 2
+    "outreach-3": "",   // Community outreach 3
+    "outreach-4": "",   // Community outreach 4
+    "outreach-5": "",   // Community outreach 5
+    "outreach-6": "",   // Community outreach 6
+    "outreach-7": "",   // Community outreach 7
+    "outreach-8": "",   // Community outreach 8
+    "worship-10": "",   // Sunday worship 10
+    "worship-11": "",   // Sunday worship 11
+    "worship-12": "",   // Sunday worship 12
+    "worship-9": "",   // Sunday worship 9
+
+    // index.html
+    "academy-hero": "",   // Krevia Academy
+    "church-1": "",   // Church life 1
+    "church-2": "",   // Church life 2
+    "church-3": "",   // Church life 3
+    "church-4": "",   // Church life 4
+    "home-1": "",   // Sunday worship
+    "home-2": "",   // Church family
+    "home-3": "",   // Prayer
+    "home-hero": "",   // large top picture (optional; replaces the 3D water scene)
+    "sacco-hero": "",   // Oasis SACCO
+
+    // ministries.html
+    "ministries-hero": "",   // Ministries together
+    "ministry-children": "",   // Children's Ministry
+    "ministry-men": "",   // Men of Destiny (MOD)
+    "ministry-teaching": "",   // Teaching & Discipleship Ministry
+    "ministry-women": "",   // Virtuous Daughters (VD)
+    "ministry-worship": "",   // Worship Ministry
+    "ministry-youth": "",   // Visionary Kings & Queens (VKQs)
+
+    // ministry-childrens-ministry.html
+    "children-1": "",   // Children's Ministry 1
+    "children-2": "",   // Children's Ministry 2
+    "children-3": "",   // Children's Ministry 3
+    "children-4": "",   // Children's Ministry 4
+    "children-5": "",   // Children's Ministry 5
+    "children-6": "",   // Children's Ministry 6
+    "children-7": "",   // Children's Ministry 7
+    "children-8": "",   // Children's Ministry 8
+
+    // ministry-men-of-destiny-mod.html
+    "men-1": "",   // Men of Destiny 1
+    "men-2": "",   // Men of Destiny 2
+    "men-3": "",   // Men of Destiny 3
+    "men-4": "",   // Men of Destiny 4
+    "men-5": "",   // Men of Destiny 5
+    "men-6": "",   // Men of Destiny 6
+    "men-7": "",   // Men of Destiny 7
+    "men-8": "",   // Men of Destiny 8
+
+    // ministry-teaching-discipleship-ministry.html
+    "teaching-1": "",   // Teaching & Discipleship Ministry 1
+    "teaching-2": "",   // Teaching & Discipleship Ministry 2
+    "teaching-3": "",   // Teaching & Discipleship Ministry 3
+    "teaching-4": "",   // Teaching & Discipleship Ministry 4
+    "teaching-5": "",   // Teaching & Discipleship Ministry 5
+    "teaching-6": "",   // Teaching & Discipleship Ministry 6
+    "teaching-7": "",   // Teaching & Discipleship Ministry 7
+    "teaching-8": "",   // Teaching & Discipleship Ministry 8
+
+    // ministry-virtuous-daughters-vd.html
+    "women-1": "",   // Virtuous Daughters 1
+    "women-2": "",   // Virtuous Daughters 2
+    "women-3": "",   // Virtuous Daughters 3
+    "women-4": "",   // Virtuous Daughters 4
+    "women-5": "",   // Virtuous Daughters 5
+    "women-6": "",   // Virtuous Daughters 6
+    "women-7": "",   // Virtuous Daughters 7
+    "women-8": "",   // Virtuous Daughters 8
+
+    // ministry-visionary-kings-queens-vkqs.html
+    "youth-1": "",   // Visionary Kings & Queens 1
+    "youth-2": "",   // Visionary Kings & Queens 2
+    "youth-3": "",   // Visionary Kings & Queens 3
+    "youth-4": "",   // Visionary Kings & Queens 4
+    "youth-5": "",   // Visionary Kings & Queens 5
+    "youth-6": "",   // Visionary Kings & Queens 6
+    "youth-7": "",   // Visionary Kings & Queens 7
+    "youth-8": "",   // Visionary Kings & Queens 8
+
+    // ministry-worship-ministry.html
+    "worship-1": "",   // Worship Ministry 1
+    "worship-2": "",   // Worship Ministry 2
+    "worship-3": "",   // Worship Ministry 3
+    "worship-4": "",   // Worship Ministry 4
+    "worship-5": "",   // Worship Ministry 5
+    "worship-6": "",   // Worship Ministry 6
+    "worship-7": "",   // Worship Ministry 7
+    "worship-8": "",   // Worship Ministry 8
+
+    // sacco-join.html
+    "sacco-join": "",   // SACCO desk
+
+    // sacco.html
+    "sacco-1": "",   // SACCO activity 1
+    "sacco-2": "",   // SACCO activity 2
+    "sacco-3": "",   // SACCO activity 3
+    "sacco-4": "",   // SACCO activity 4
+    "sacco-5": "",   // SACCO activity 5
+    "sacco-6": "",   // SACCO activity 6
+    "sacco-7": "",   // SACCO activity 7
+    "sacco-8": "",   // SACCO activity 8
+
+    // services.html
+    "visit-welcome": "",   // Welcome team
+  },
+
+  /* LEADER NAMES: type each leader's name; it shows under their photo with the role.
+     Example: "senior-pastor-1": "Rev. Jane Doe". Leave "" to show the role only. */
+  leaderNames: {
+    "associate-pastor-1": "",
+    "associate-pastor-2": "",
+    "associate-pastor-3": "",
+    "associate-pastor-4": "",
+    "elder-1": "",
+    "elder-2": "",
+    "elder-3": "",
+    "elder-4": "",
+    "rev-1": "",
+    "senior-elder-1": "",
+    "senior-elder-2": "",
+    "senior-elder-3": "",
+    "senior-elder-4": "",
+    "senior-pastor-1": "",
+    "senior-pastor-2": ""
+  },
+
+  /* PHOTOS: put files in assets/photos using the names in PHOTO-LIST.txt.
+     When your photos are in, set this to false to hide the empty spaces. */
+  showEmptyPhotoSlots: true
+};
