@@ -72,23 +72,28 @@ $$('[data-photo]').forEach(f => tryImage(f.dataset.photo, img => {
   }
   if (f.classList.contains('zoom')) {
     f.tabIndex = 0; f.setAttribute('role', 'button');
-    const open = () => { const big = el('img'); big.src = img.src; big.alt = img.alt; show(big, el('p', '', img.alt)); };
+    const open = () => {
+      const big = el('img'); big.src = img.src; big.alt = img.alt;
+      const own = C.photoCaptions && C.photoCaptions[f.dataset.photo];            /* your own caption for this photo */
+      const text = own || (C.showPhotoCaptions === false ? '' : img.alt);          /* otherwise the default label, unless switched off */
+      show(...(text ? [big, el('p', '', text)] : [big]));
+    };
     f.onclick = open; f.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } };
   }
 }, () => {
-  if (C.showEmptyPhotoSlots || f.closest('.phero')) return;   /* page tops keep their icon */
+  if (C.showEmptyPhotoSlots) return;
   const box = f.parentElement; f.classList.add('gone');
   if (box.classList.contains('shots') && $$('.ph:not(.gone)', box).length === 0) (box.closest('.album') || box.closest('section')).hidden = true;
 }));
 const heroBox = $('[data-hero]');
 if (heroBox) {
-  /* cover: a video (assets/photos/home-hero.mp4 or .webm, best), else a picture or GIF (assets/home-hero.jpg/.png/.webp/.gif or a link in photoUrls) */
+  /* cover: a video (assets/home-hero.mp4 or .webm, best), else a picture or GIF (assets/home-hero.jpg/.png/.webp/.gif or a link in photoUrls) */
   const name = heroBox.dataset.hero, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const showPicture = () => tryImage(name, img => {
     heroBox.style.backgroundImage = `url("${img.src}")`; heroBox.classList.add('on');
     if (/\.gif(\?|$)/i.test(img.src)) heroBox.classList.add('gif');
   });
-  const vids = still ? [] : [C.heroVideoUrl, `assets/photos/${name}.mp4`, `assets/photos/${name}.webm`, `assets/${name}.mp4`, `assets/${name}.webm`].filter(Boolean);
+  const vids = still ? [] : [C.heroVideoUrl, `assets/${name}.mp4`, `assets/${name}.webm`].filter(Boolean);
   (function nextVideo(i) {
     if (i >= vids.length) return showPicture();
     const v = document.createElement('video');
@@ -313,22 +318,4 @@ if (ring) {
   window.addEventListener('resize', turn);
   setInterval(() => { if (!paused && !held && !document.hidden) { at++; turn(); } }, 3800);
   label(); turn();
-}
-
-/* welfare groups: switch in place, without scrolling */
-const wtabs = $$('.wtab');
-if (wtabs.length) {
-  const choose = (tab, focus) => {
-    wtabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $('#' + t.getAttribute('aria-controls')).classList.toggle('on', on); });
-    if (focus) tab.focus({ preventScroll: true });
-  };
-  wtabs.forEach((t, i) => {
-    t.addEventListener('click', () => choose(t));
-    t.addEventListener('keydown', ev => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
-      if (step) { ev.preventDefault(); choose(wtabs[(i + step + wtabs.length) % wtabs.length], true); }
-    });
-  });
-  const asked = wtabs.find(t => t.dataset.g === location.hash.slice(1));   /* welfare.html#vd opens VD */
-  if (asked) choose(asked);
 }
