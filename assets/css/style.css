@@ -285,14 +285,14 @@ a.btn:not(.off):hover,button.btn:not(.off):hover{transform:translateY(-2px);filt
 .tools .btn:not(.off){min-height:34px;padding:0 15px;font-size:.84rem}
 
 /* ===== LIVE link in the top menu: small red pill with a blinking dot ===== */
-#nav a[href="live.html"],#nav a[href="live.html"]:hover,#nav a[href="live.html"][aria-current]{position:relative;padding:5px 12px 5px 25px;margin:0 4px;
-  color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;line-height:1.4;border-radius:999px;
+#nav a[href="live.html"],#nav a[href="live.html"]:hover,#nav a[href="live.html"][aria-current]{display:inline-flex;align-items:center;justify-content:center;gap:7px;align-self:center;
+  position:relative;padding:5px 13px;margin:0 4px;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;line-height:1;border-radius:999px;
   background:linear-gradient(#f25050,#c20d0d);border:1px solid #ffffff40;text-shadow:0 1px 1px #00000050;
   box-shadow:0 1px 0 #6f0505,0 4px 12px -5px #ff2d2dcc,inset 0 1px 0 #ffffff59;animation:livepulse 1.6s ease-in-out infinite}
-#nav a[href="live.html"]::before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:livedot 1s ease-in-out infinite}
+#nav a[href="live.html"]::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:livedot 1s ease-in-out infinite}
 #nav a[href="live.html"]:hover{filter:brightness(1.1)}
 @keyframes livepulse{0%,100%{box-shadow:0 1px 0 #6f0505,0 0 0 0 #ff2d2d80,0 4px 12px -5px #ff2d2dcc,inset 0 1px 0 #ffffff59}
   50%{box-shadow:0 1px 0 #6f0505,0 0 0 6px #ff2d2d00,0 4px 14px -3px #ff2d2d,inset 0 1px 0 #ffffff59}}
-@keyframes livedot{50%{opacity:.2;transform:scale(.7)}}
-@media(max-width:1180px){#nav a[href="live.html"]{align-self:flex-start;margin:4px 0;font-size:.8rem}}
+@keyframes livedot{50%{opacity:.25;transform:scale(.7)}}
+@media(max-width:1180px){#nav a[href="live.html"]{align-self:flex-start;margin:4px 0;font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.btn:not(.off)::after,#nav a[href="live.html"],#nav a[href="live.html"]::before{animation:none}}
