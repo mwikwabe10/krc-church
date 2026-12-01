@@ -54,6 +54,14 @@ window.CHURCH = {
   
   ],
 
+/* PHOTO CAPTIONS: the text under a photo when it is opened large.
+     showPhotoCaptions: false hides the default labels (like "School event 2").
+     photoCaptions: gives one photo its own caption, using its slot name. */
+  showPhotoCaptions: false,
+  photoCaptions: {
+    // "academy-events-2": "Graduation day, October 2025",
+  },
+   
   /* PHOTO LINKS: paste a direct image link between the quotes for any photo.
      A link here is used instead of a file in assets/photos. Leave "" to skip.
      The link must open the picture itself (usually ends in .jpg/.png/.webp). */
