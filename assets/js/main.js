@@ -23,7 +23,7 @@ $$('[data-link]').forEach(n => {
   if (C.logoUrl) list.push(C.logoUrl);
   ['png', 'jpg', 'jpeg', 'webp', 'svg'].forEach(e => list.push(`assets/logo.${e}`));
   (function next(i) {
-    if (i >= list.length) return;
+    if (i >= list.length) return $$('.brand').forEach(b => b.classList.add('nologo'));   /* no logo uploaded: show the built-in cross icon */
     const img = new Image();
     img.onload = () => {
       $$('.brand').forEach(b => {
