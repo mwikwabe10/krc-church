@@ -301,4 +301,13 @@ a.btn:not(.off):hover,button.btn:not(.off):hover{transform:translateY(-2px);filt
 /* Watch on Facebook = blue, Ask for prayer = violet */
 .btn.prayer:not(.off){--c1:#a77bff;--c2:#6a2fd8;--edge:#3c1790;--glow:#8b5cf688}
 
-.brand img.logo{height:44px;width:auto;max-width:90px;object-fit:contain;flex:none}
+
+/* ===== 3D logo: slow coin-turn, glossy sheen that follows the logo shape, tilt on hover ===== */
+.logo3d{position:relative;display:inline-block;flex:none;perspective:700px;transition:transform .25s ease-out;will-change:transform}
+.logo3d img.logo{display:block;height:44px;width:auto;max-width:90px;object-fit:contain;
+  filter:drop-shadow(0 3px 4px #0009) drop-shadow(0 0 10px #ffb80040);animation:logoturn 10s ease-in-out infinite}
+.logo3d::after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;
+  background:linear-gradient(105deg,transparent 38%,#ffffffd9 50%,transparent 62%) 150% 0/260% 100% no-repeat;animation:logosheen 5s ease-in-out infinite}
+@keyframes logoturn{0%,72%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+@keyframes logosheen{0%,50%{background-position:150% 0}100%{background-position:-60% 0}}
+@media(prefers-reduced-motion:reduce){.logo3d img.logo,.logo3d::after{animation:none}}
