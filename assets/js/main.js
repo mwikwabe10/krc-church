@@ -29,7 +29,12 @@ $$('[data-link]').forEach(n => {
       $$('.brand').forEach(b => {
         const old = $('svg', b); if (!old) return;
         const logo = el('img', 'logo'); logo.src = img.src; logo.alt = 'Kenya Redeemed Church logo';
-        old.replaceWith(logo);
+        const wrap = el('span', 'logo3d'); wrap.style.setProperty('--logo', `url("${img.src}")`); wrap.append(logo);
+        old.replaceWith(wrap);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover)').matches) {   /* gentle 3D tilt that follows the pointer */
+          b.addEventListener('pointermove', ev => { const r = wrap.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5; wrap.style.transform = `rotateX(${Math.max(-25, Math.min(25, -y * 28))}deg) rotateY(${Math.max(-25, Math.min(25, x * 28))}deg)`; });
+          b.addEventListener('pointerleave', () => wrap.style.transform = '');
+        }
         if (C.logoHideText) { const t = $('span', b); if (t) t.hidden = true; }
       });
       const fav = $('link[rel="icon"]'); if (fav) { fav.removeAttribute('type'); fav.href = img.src; }
