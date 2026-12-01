@@ -49,7 +49,7 @@ $$('a.btn[href*="wa.me"], button[value="whatsapp"], footer [data-link="whatsapp"
 
 /* photos: shows assets/photos/<name>.jpg when the file exists */
 function tryImage(name, done, fail) {
-  const ext = ['jpg', 'jpeg', 'png', 'webp'];
+  const ext = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
   const list = [];
   const custom = C.photoUrls && C.photoUrls[name];
   if (custom) list.push(custom);              /* your own link from content.js comes first */
@@ -81,7 +81,23 @@ $$('[data-photo]').forEach(f => tryImage(f.dataset.photo, img => {
   if (box.classList.contains('shots') && $$('.ph:not(.gone)', box).length === 0) (box.closest('.album') || box.closest('section')).hidden = true;
 }));
 const heroBox = $('[data-hero]');
-if (heroBox) tryImage(heroBox.dataset.hero, img => { heroBox.style.backgroundImage = `url("${img.src}")`; heroBox.classList.add('on'); });
+if (heroBox) {
+  /* cover: a video (assets/home-hero.mp4 or .webm, best), else a picture or GIF (assets/home-hero.jpg/.png/.webp/.gif or a link in photoUrls) */
+  const name = heroBox.dataset.hero, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const showPicture = () => tryImage(name, img => {
+    heroBox.style.backgroundImage = `url("${img.src}")`; heroBox.classList.add('on');
+    if (/\.gif(\?|$)/i.test(img.src)) heroBox.classList.add('gif');
+  });
+  const vids = still ? [] : [C.heroVideoUrl, `assets/${name}.mp4`, `assets/${name}.webm`].filter(Boolean);
+  (function nextVideo(i) {
+    if (i >= vids.length) return showPicture();
+    const v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+    v.onloadeddata = () => { heroBox.replaceChildren(v); heroBox.classList.add('on', 'vid'); v.play().catch(() => {}); };
+    v.onerror = () => nextVideo(i + 1);
+    v.src = vids[i];
+  })(0);
+}
 
 /* pop-up viewer */
 const viewer = $('#viewer');
