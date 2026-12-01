@@ -3,7 +3,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const link = (label, href, cls) => { const n = el('a', cls, label); n.href = href; if (/^https?:/.test(href)) { n.target = '_blank'; n.rel = 'noopener'; } return n; };
 const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
- 
+
 /* header, menu, footer links */
 const menu = $('#menu');
 menu.onclick = () => { const o = document.body.classList.toggle('open'); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; };
@@ -16,7 +16,7 @@ $$('[data-link]').forEach(n => {
   if (k === 'phone') n.textContent = C.phone;
   if (k === 'email') n.textContent = C.email;
 });
- 
+
 /* church logo: uses assets/logo.png (or .jpg/.webp/.svg), or the link in content.js (logoUrl). Falls back to the built-in cross icon. */
 (function () {
   const list = [];
@@ -43,10 +43,10 @@ $$('[data-link]').forEach(n => {
     img.src = list[i];
   })(0);
 })();
- 
+
 /* WhatsApp icon on every WhatsApp button */
 $$('a.btn[href*="wa.me"], button[value="whatsapp"], footer [data-link="whatsapp"]').forEach(n => { const i = el('span', 'wa-ico'); i.setAttribute('aria-hidden', 'true'); n.prepend(i); n.classList.add('has-wa'); });
- 
+
 /* photos: shows assets/photos/<name>.jpg when the file exists */
 function tryImage(name, done, fail) {
   const ext = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
@@ -103,21 +103,28 @@ if (heroBox) {
     v.src = vids[i];
   })(0);
 }
- 
+
 /* pop-up viewer */
 const viewer = $('#viewer');
 function show(...nodes) { $('#viewbody').replaceChildren(...nodes); viewer.showModal(); }
 viewer.addEventListener('close', () => $('#viewbody').replaceChildren());
 viewer.addEventListener('click', ev => { if (ev.target === viewer) viewer.close(); });
- 
+
 /* service times and next service, in Nairobi time (UTC+3) */
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const clock = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 const grid = $('#services');
-if (grid) C.services.forEach(s => {
-  const c = el('article', 'card time');
-  c.append(el('span', 'day', DAYS[s.day]), el('strong', '', `${clock(s.start)} – ${clock(s.end)}`), el('h3', '', s.name), el('p', '', s.text));
+/* one card per day: a day with two or more services lists them all in one "main service" card */
+if (grid) [...new Set(C.services.map(s => s.day))].forEach(day => {
+  const list = C.services.filter(s => s.day === day), c = el('article', 'card time');
+  const when = s => `${clock(s.start)} – ${clock(s.end)}`;
+  c.append(el('span', 'day', DAYS[day]));
+  if (list.length === 1) c.append(el('strong', '', when(list[0])), el('h3', '', list[0].name), el('p', '', list[0].text));
+  else {
+    c.classList.add('main-day'); c.append(el('h3', '', `${DAYS[day]} Main Service`));
+    list.forEach(s => { const part = el('div', 'part'); part.append(el('h4', '', s.name), el('strong', '', when(s)), el('p', '', s.text)); c.append(part); });
+  }
   grid.append(c);
 });
 function nextService() {
@@ -144,7 +151,7 @@ function tick() {
   nextBox.replaceChildren(...parts);
 }
 tick(); setInterval(tick, 30000);
- 
+
 /* video helpers */
 const ytId = u => (String(u).match(/(?:youtu\.be\/|[?&]v=|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})/) || [])[1];
 const isFb = u => /^https:\/\/([\w-]+\.)?(facebook\.com|fb\.watch)\//i.test(u || '');
@@ -178,7 +185,7 @@ $$('.watchlinks').forEach(box => {
   if (yt) box.append(link('Watch on YouTube', yt, 'btn yt'));
   else { const s = el('span', 'btn off', 'YouTube link coming soon'); box.append(s); }
 });
- 
+
 /* sermons */
 const list = (C.sermons || []).filter(s => s && s.title && safeUrl(s.url));
 const niceDate = d => { const x = new Date(d + 'T12:00:00'); return isNaN(x) ? '' : x.toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' }); };
@@ -212,7 +219,7 @@ if ($('#series')) {
   $('#q').oninput = $('#series').onchange = drawSermons;
 }
 drawSermons();
- 
+
 /* copy buttons */
 function copyBtn(value) {
   const b = el('button', 'btn ghost light', 'Copy');
@@ -246,7 +253,7 @@ if (card) {
 [['#academyPay', C.academyPaybill, 'Pay school fees'], ['#saccoPay', C.saccoPaybill, 'Pay SACCO contributions']].forEach(([id, v, t]) => {
   if ($(id) && v.paybill) { const d = el('div', 'paycard mini'); d.append(el('div', 'mlogo', t), payRow('Paybill business number', v.paybill), payRow('Account number', v.account)); $(id).append(d); }
 });
- 
+
 /* filters */
 $$('[data-filter]').forEach(b => b.onclick = () => {
   $$('[data-filter]').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -259,7 +266,7 @@ function album(key) {
 }
 $$('[data-album]').forEach(b => b.onclick = () => album(b.dataset.album));
 if ($('.album') && location.hash) album(location.hash.slice(1));
- 
+
 /* enquiry forms */
 $$('form.enquiry').forEach(f => f.addEventListener('submit', ev => {
   ev.preventDefault();
@@ -269,7 +276,7 @@ $$('form.enquiry').forEach(f => f.addEventListener('submit', ev => {
   else location.href = `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
   $('.status', f).textContent = `Now press send in ${via === 'whatsapp' ? 'WhatsApp' : 'your email app'}. If nothing opened, call ${C.phone}.`;
 }));
- 
+
 /* SACCO calculators */
 if ($('#sOut')) {
   const v = id => Math.max(0, parseFloat($('#' + id).value) || 0), ksh = n => 'KSh ' + Math.round(n).toLocaleString('en-KE');
@@ -281,10 +288,10 @@ if ($('#sOut')) {
   };
   $$('.calc input').forEach(i => i.oninput = run); run();
 }
- 
+
 /* back to top */
 $('#totop')?.addEventListener('click', () => window.scrollTo({ top: 0 }));
- 
+
 /* 3D tilt on cards and tiles */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!calm && matchMedia('(hover: hover)').matches) $$('.card:not(.calc), .tile, a.mcard, .sermon, .feature').forEach(c => {
@@ -294,7 +301,7 @@ if (!calm && matchMedia('(hover: hover)').matches) $$('.card:not(.calc), .tile, 
   });
   c.addEventListener('pointerleave', () => c.style.transform = '');
 });
- 
+
 /* rotating 3D ministry ring */
 const ring = $('#ring');
 if (ring) {
@@ -319,7 +326,7 @@ if (ring) {
   setInterval(() => { if (!paused && !held && !document.hidden) { at++; turn(); } }, 3800);
   label(); turn();
 }
- 
+
 /* welfare groups: switch in place, without scrolling */
 const wtabs = $$('.wtab');
 if (wtabs.length) {
@@ -337,4 +344,3 @@ if (wtabs.length) {
   const asked = wtabs.find(t => t.dataset.g === location.hash.slice(1));   /* welfare.html#vd opens VD */
   if (asked) choose(asked);
 }
- 
