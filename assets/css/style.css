@@ -410,9 +410,3 @@ main{overflow-x:clip}
 .emblem{position:absolute;inset:0;display:grid;place-items:center}
 .emblem svg{width:42%;max-width:150px;height:auto;aspect-ratio:1;fill:none;stroke:#ffd466;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 8px 0 #0004)}
 .wpanel:not(:has(.wpics .ph:not(.gone))){grid-template-columns:1fr}
-
-/* Sunday main service: both services in one card */
-.time.main-day h3{font-size:1.3rem;margin:4px 0 4px}
-.time.main-day .part{padding-top:14px;margin-top:12px;border-top:1px solid #2451f52e}
-.time.main-day h4{font:700 .95rem Outfit,sans-serif;color:var(--blue);margin:0}
-.time.main-day .part strong{font-size:1.3rem;margin:2px 0 4px}
