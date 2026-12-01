@@ -72,12 +72,7 @@ $$('[data-photo]').forEach(f => tryImage(f.dataset.photo, img => {
   }
   if (f.classList.contains('zoom')) {
     f.tabIndex = 0; f.setAttribute('role', 'button');
-    const open = () => {
-      const big = el('img'); big.src = img.src; big.alt = img.alt;
-      const own = C.photoCaptions && C.photoCaptions[f.dataset.photo];            /* your own caption for this photo */
-      const text = own || (C.showPhotoCaptions === false ? '' : img.alt);          /* otherwise the default label, unless switched off */
-      show(...(text ? [big, el('p', '', text)] : [big]));
-    };
+    const open = () => { const big = el('img'); big.src = img.src; big.alt = img.alt; show(big, el('p', '', img.alt)); };
     f.onclick = open; f.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } };
   }
 }, () => {
