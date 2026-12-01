@@ -17,6 +17,28 @@ $$('[data-link]').forEach(n => {
   if (k === 'email') n.textContent = C.email;
 });
 
+/* church logo: uses assets/logo.png (or .jpg/.webp/.svg), or the link in content.js (logoUrl). Falls back to the built-in cross icon. */
+(function () {
+  const list = [];
+  if (C.logoUrl) list.push(C.logoUrl);
+  ['png', 'jpg', 'jpeg', 'webp', 'svg'].forEach(e => list.push(`assets/logo.${e}`));
+  (function next(i) {
+    if (i >= list.length) return;
+    const img = new Image();
+    img.onload = () => {
+      $$('.brand').forEach(b => {
+        const old = $('svg', b); if (!old) return;
+        const logo = el('img', 'logo'); logo.src = img.src; logo.alt = 'Kenya Redeemed Church logo';
+        old.replaceWith(logo);
+        if (C.logoHideText) { const t = $('span', b); if (t) t.hidden = true; }
+      });
+      const fav = $('link[rel="icon"]'); if (fav) { fav.removeAttribute('type'); fav.href = img.src; }
+    };
+    img.onerror = () => next(i + 1);
+    img.src = list[i];
+  })(0);
+})();
+
 /* WhatsApp icon on every WhatsApp button */
 $$('a.btn[href*="wa.me"], button[value="whatsapp"], footer [data-link="whatsapp"]').forEach(n => { const i = el('span', 'wa-ico'); i.setAttribute('aria-hidden', 'true'); n.prepend(i); n.classList.add('has-wa'); });
 
