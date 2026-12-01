@@ -41,7 +41,7 @@ window.CHURCH = {
   live: {
     youtubeVideo: "https://www.youtube.com/watch?v=L9c0uAVHvdY",     // link of today's YouTube live video
     youtubeChannelId: "", // OR the channel ID starting "UC..." (shows whatever is live)
-    facebookVideo: ""     // link of today's Facebook live video
+    facebookVideo: "https://www.facebook.com/100071130693009/videos/1492978956118051"     // link of today's Facebook live video
   },
 
   /* SERMONS. Newest first. Copy one line, remove the // and fill it in.
