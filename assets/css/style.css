@@ -329,3 +329,75 @@ a.btn:not(.off):hover,button.btn:not(.off):hover{transform:translateY(-2px);filt
  .bar{width:calc(100% - 20px);gap:8px}#nav{gap:0}#nav a{padding:8px 5px;font-size:.78rem}#nav a[href="live.html"]{padding:5px 9px;margin:0 2px;font-size:.66rem}
  .brand{gap:7px}.brand b{font-size:.86rem}.brand small{font-size:.68rem}.logo3d img.logo{height:40px;max-width:60px}.tools .btn{padding:0 11px}
 }
+
+/* ===== Welfare group showcase: 3D selector cards and one panel ===== */
+.w-mod{--a:#2f7bff;--b:#13287a;--d:#0a164a}.w-vd{--a:#f0529c;--b:#8a1b66;--d:#4d0c39}.w-vkq{--a:#ffb326;--b:#c2540c;--d:#6e2a04}
+.wtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1100px}
+.wtab{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 16px 20px;border:1px solid #ffffff2e;border-radius:22px;color:#fff;font:inherit;text-align:center;cursor:pointer;background:#ffffff12;box-shadow:0 8px 0 #0005,0 24px 30px -20px #000;transition:transform .35s,background .35s,box-shadow .35s}
+.wtab:hover{transform:translateY(-4px)}.wtab b{font:700 1.15rem Outfit,sans-serif}.wtab small{font-size:.85rem;color:#dbe2fa;line-height:1.45}
+.wtab .coin{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font:700 1.25rem Outfit,sans-serif;background:radial-gradient(circle at 32% 26%,#fff9,transparent 36%),linear-gradient(145deg,var(--a),var(--b));border:3px solid #ffffffb3;box-shadow:0 7px 0 var(--d),0 16px 22px -8px #000c;transition:transform .8s}
+.wtab[aria-selected=true]{background:linear-gradient(160deg,var(--a),var(--b));transform:translateY(-8px);box-shadow:0 8px 0 var(--d),0 30px 40px -18px #000}
+.wtab[aria-selected=true] .coin{transform:rotateY(360deg)}.wtab[aria-selected=true] small{color:#fff}
+.wtab[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:-20px;translate:-50% 0;border:13px solid transparent;border-top-color:var(--b);border-bottom:0}
+.wstage{display:grid;margin-top:30px;perspective:1600px}
+.wpanel{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:32px;border-radius:28px;background:linear-gradient(135deg,var(--b),var(--d));border:1px solid #ffffff30;box-shadow:inset 0 2px 0 #ffffff30,0 40px 50px -30px #000;visibility:hidden;opacity:0;transform:rotateY(-14deg) translateZ(-80px)}
+.wpanel.on{visibility:visible;opacity:1;transform:none;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.wtext h3{font-size:1.6rem;margin-bottom:12px}.wtext p,.sec .wtext p{color:#fff;margin-bottom:10px}
+.wpics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.wpics .lead-pic{grid-column:1/-1;aspect-ratio:16/9}.wpics .ph{aspect-ratio:1;border-radius:12px}
+.wpics .ph:not(.lead-pic) .ph-empty{inset:5px}.wpics .ph:not(.lead-pic) .ph-empty b,.wpics .ph:not(.lead-pic) .ph-empty span{font-size:.6rem}.wpics .ph:not(.lead-pic) svg{width:20px}
+@media(max-width:900px){.wpanel{grid-template-columns:1fr;padding:22px}}
+@media(max-width:600px){.wtabs{gap:8px}.wtab{padding:14px 5px 12px;border-radius:16px;gap:8px}.wtab small{display:none}.wtab b{font-size:.8rem}.wtab .coin{width:54px;height:54px;font-size:.9rem}.wpics{grid-template-columns:repeat(2,1fr)}.wpics .ph:not(.lead-pic){aspect-ratio:4/3}}
+/* welfare panel: keep the whole group visible on one screen */
+.wpanel{align-items:start}
+.wpanel .wpics .ph{min-height:0;height:auto;aspect-ratio:4/3;align-self:start}
+.wpanel .wpics .ph.lead-pic{aspect-ratio:2/1}
+.wpanel .wpics .ph:not(.lead-pic){aspect-ratio:1}
+@media(max-width:600px){.wpanel .wpics .ph:not(.lead-pic){aspect-ratio:4/3}}
+
+/* ===== Page-top designs: one look for each part of the site ===== */
+.phero[class*="h-"] .stack .ph .ph-empty{border:0}
+
+/* Welfare: a circle of care with the three group medallions */
+.phero.h-welfare{background:radial-gradient(55% 90% at 82% 45%,#e0567f99,transparent 70%),radial-gradient(50% 80% at 0 0,#ff9f4366,transparent 70%),#3a1246}
+.h-welfare .stack{width:min(100%,400px);justify-self:center;margin:34px auto}
+.h-welfare .stack .ph,.h-welfare .stack:hover .ph{aspect-ratio:1;border-radius:50%;transform:none;border:7px solid #ffffffe6;box-shadow:0 0 0 12px #ffffff1f,0 0 0 26px #ffffff0f,0 34px 50px -20px #000c}
+.medals i{position:absolute;z-index:2;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;font:700 1.15rem Outfit,sans-serif;color:#fff;border:4px solid #fff;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:0 7px 0 var(--d),0 18px 24px -8px #000c;animation:bob 6s ease-in-out infinite}
+.medals .w-mod{left:-4%;top:6%}.medals .w-vd{right:-4%;top:24%;animation-delay:-2s}.medals .w-vkq{left:26%;bottom:-9%;animation-delay:-4s}
+
+/* About: an arched church window */
+.phero.h-about{background:radial-gradient(45% 90% at 78% 100%,#ffbe3d73,transparent 70%),linear-gradient(120deg,#0c1440,#2c1c6b)}
+.h-about .stack{width:min(100%,370px);justify-self:center;margin:0 auto}
+.h-about .stack .ph,.h-about .stack:hover .ph{aspect-ratio:4/5;border-radius:999px 999px 18px 18px;transform:none;border:6px solid #ffd466;box-shadow:0 0 0 8px #0c1440,0 0 0 11px #ffd46680,0 34px 50px -22px #000}
+
+/* Plan your visit: a slanted window */
+.phero.h-services{background:linear-gradient(105deg,#063f52 55%,#0d9488)}
+.h-services .stack .ph,.h-services .stack:hover .ph{transform:none;border-radius:0;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);box-shadow:none}
+
+/* Ministries: a fanned set of cards */
+.phero.h-ministr{background:linear-gradient(115deg,#12297a,#6a1f8f 60%,#b32f6c)}
+.h-ministr .stack{width:90%;justify-self:center;margin:24px auto}
+.h-ministr .stack::before,.h-ministr .stack::after{content:"";position:absolute;inset:0;border-radius:22px;transition:transform .5s}
+.h-ministr .stack::before{background:#ffb326;transform:rotate(-8deg)}.h-ministr .stack::after{background:#2fd0c4;transform:rotate(6deg)}
+.h-ministr .stack:hover::before{transform:rotate(-11deg)}.h-ministr .stack:hover::after{transform:rotate(9deg)}
+.h-ministr .stack .ph,.h-ministr .stack:hover .ph{transform:none;border:6px solid #fff;border-radius:22px;box-shadow:0 30px 44px -22px #000}
+
+/* Krevia Academy: a pinned school photograph */
+.phero.h-academy{background:radial-gradient(50% 90% at 100% 0,#22c1a8aa,transparent 70%),linear-gradient(120deg,#0a3d8f,#1668c7)}
+.h-academy .stack .ph,.h-academy .stack:hover .ph{transform:rotate(2.5deg);border:12px solid #fff;border-bottom-width:42px;border-radius:6px;box-shadow:0 30px 42px -20px #000b}
+.h-academy .stack::after{content:"";position:absolute;z-index:3;top:-14px;left:42%;width:120px;height:30px;background:#ffd466d9;transform:rotate(-4deg)}
+
+/* SACCO: a thick gold-edged card */
+.phero.h-sacco{background:radial-gradient(55% 90% at 85% 20%,#d9a51f66,transparent 70%),linear-gradient(120deg,#04281f,#0b6b4a)}
+.h-sacco .stack .ph{border-radius:26px;border:3px solid #ffd466;box-shadow:0 5px 0 #b98a0e,0 10px 0 #8a6508,0 34px 46px -20px #000}
+
+/* Contact: a speech bubble */
+.phero.h-contact{background:radial-gradient(60% 100% at 90% 90%,#25d36666,transparent 70%),#10245c}
+.h-contact .stack{margin-bottom:30px}
+.h-contact .stack .ph,.h-contact .stack:hover .ph{transform:none;border-radius:44px;border:6px solid #fff}
+.h-contact .stack::after{content:"";position:absolute;left:56px;bottom:-32px;border-style:solid;border-width:34px 44px 0 0;border-color:#fff transparent transparent}
+
+/* Home cover: fills the first screen; an uploaded video replaces the water scene */
+.hero{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px)}
+.hero:has(.heroimg.vid) canvas{display:none}
+.phero.h-welfare .medals .w-vd{right:0}.phero.h-welfare .medals .w-mod{left:0}
+main{overflow-x:clip}

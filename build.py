@@ -54,9 +54,11 @@ DECOR_RIPPLE = '<div class="rip" aria-hidden="true"><i></i><i></i><i></i><b></b>
 DECOR_COINS = '<div class="coinstack" aria-hidden="true"><i></i><i></i><i></i></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
 
 def hero(title, text, buttons, pic, label):
-    # 3D shapes: Krevia Academy pages. Growing bars and coins: SACCO pages. Water ripples: everything else.
-    decor = DECOR_SHAPES if PAGE.startswith("academy") else DECOR_COINS if PAGE.startswith("sacco") else DECOR_RIPPLE
-    return f'<section class="phero"><div class="wrap split"><div class="copy"><h1>{title}</h1><p class="lead">{text}</p>{buttons}</div><div class="stack">{decor}{photo(pic, label, "wide")}</div></div></section>'
+    # Each part of the site has its own page-top design (see the "Page-top designs" rules in style.css).
+    kind = next((k for k in ("welfare", "about", "services", "ministr", "academy", "sacco", "contact") if PAGE.startswith(k)), "about")
+    decor = {"academy": DECOR_SHAPES, "sacco": DECOR_COINS,
+             "welfare": '<div class="medals" aria-hidden="true"><i class="w-mod">MOD</i><i class="w-vd">VD</i><i class="w-vkq">VKQ</i></div>'}.get(kind, "")
+    return f'<section class="phero h-{kind}"><div class="wrap split"><div class="copy"><h1>{title}</h1><p class="lead">{text}</p>{buttons}</div><div class="stack">{decor}{photo(pic, label, "wide")}</div></div></section>'
 
 NAV = [("Home", "index.html"), ("About", "about.html"), ("Ministries", "ministries.html"), ("Welfare", "welfare.html"), ("Live", "live.html"), ("Sermons", "sermons.html"),
        ("Krevia Academy", "academy.html"), ("Kabiria Uzima SACCO", "sacco.html"), ("Gallery", "gallery.html"), ("Contact", "contact.html")]
@@ -72,7 +74,7 @@ def page(file, title, desc, body, current=None, extra=""):
 <meta property="og:title" content="{title} | Kenya Redeemed Church Riruta"><meta property="og:description" content="{e(desc)}">
 <link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/css/style.css"></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar"><a class="brand" href="index.html">{LOGO}<span><b>Kenya Redeemed Church</b><small>Riruta, Oasis of Life</small></span></a>
+<header><div class="wrap bar"><a class="brand" href="index.html">{LOGO}<span><b>Kenya Redeemed Church Riruta</b><small>Oasis of Life</small></span></a>
 <nav id="nav" aria-label="Main">{nav}<a class="navgive" href="give.html">Give</a></nav>
 <div class="tools"><a class="btn gold" href="give.html">Give</a><button id="menu" class="btn ghost" aria-expanded="false" aria-controls="nav">Menu</button></div></div></header>
 <main id="main">{body}</main>
@@ -111,7 +113,7 @@ RING = '<div class="stage" id="stage"><div class="ring" id="ring">' + "".join(
 
 # ---- HOME
 start("index.html")
-b = f'''<section class="hero"><canvas id="water" aria-hidden="true"></canvas><div class="heroimg" data-hero="home-hero"></div>
+b = f'''<section class="hero"><canvas id="water" aria-hidden="true"></canvas><div class="heroimg on" data-hero="home-hero" style="background-image:url('assets/photos/home-hero.jpg')"></div>
 <div class="wrap heroin"><div><h1>Welcome to the Oasis of Life</h1><p class="lead">Kenya Redeemed Church, Riruta. Come worship, grow in the Word and find a family.</p>
 {row(a("Watch live", "live.html", "gold"), a("Plan your visit", "services.html", "white"))}</div>
 <aside class="next" id="next" aria-live="polite"></aside></div></section>'''
@@ -182,14 +184,28 @@ for m in MIN:
 
 # ---- WELFARE
 start("welfare.html")
+WD = {
+ "mod": ("Brothers standing with one another in faith, family and daily life.",
+   ["Men of Destiny welfare brings the men of the church together as brothers who look out for one another. Through this group, members share one another’s joys and burdens, offer prayer and encouragement, and give practical support in times of need.",
+    "It also encourages men to be faithful stewards and dependable leaders at home, in church and in the community."]),
+ "vd": ("Women caring for one another with prayer, compassion and practical help.",
+   ["Virtuous Daughters welfare is a caring sisterhood for the women of the church. Members pray together, encourage one another and stand together through seasons of celebration, illness, bereavement and other needs.",
+    "The group seeks to strengthen women and their families so that no sister has to walk alone."]),
+ "vkq": ("Young people supporting one another to grow in faith and purpose.",
+   ["Visionary Kings and Queens welfare helps young people build a community of genuine care. Members encourage one another, share in life’s milestones and offer support when a member is facing difficulty.",
+    "It nurtures responsibility, generosity and friendship as young people grow in Christ and discover their purpose."]),
+}
 WG = [("mod", "Men of Destiny (MOD)", "MOD welfare group", "men-of-destiny-mod"),
       ("vd", "Virtuous Daughters (VD)", "VD welfare group", "virtuous-daughters-vd"),
       ("vkq", "Visionary Kings and Queens (VKQ)", "VKQ welfare group", "visionary-kings-queens-vkqs")]
-b = hero("Welfare Department", "Our welfare department serves through three groups: MOD, VD and VKQ.", row(a("Choose your group", "#groups"), a("Contact welfare", "#enquire", "ghost")), "welfare-hero", "Welfare Department")
-b += sec("About the department", '<div class="prose"><p>The description of the Welfare Department will be added here.</p></div>')
-b += sec("Our welfare groups", '<div class="grid g3">' + "".join(f'<a class="mcard" href="#{k}">{photo("welfare-" + k, t)}<div><h3>{t}</h3><p>Group description coming soon.</p><span class="link">View group</span></div></a>' for k, t, l, m in WG) + "</div>", ident="groups")
-for k, t, l, m in WG:
-    b += sec(t, '<div class="prose"><p>Details about this welfare group will be added here.</p></div>' + strip("welfare-" + k, l) + row(a("Ask about this group", "#enquire", "gold"), a("Visit the ministry page", f"ministry-{m}.html", "ghost")), ident=k)
+from urllib.parse import quote
+def wa(text): return "https://wa.me/254726274400?text=" + quote(text)
+b = hero("Welfare Department", "Caring for one another in love, through our three welfare groups: MOD, VD and VKQ.", row(a("Talk to welfare", wa("Hello, I would like to ask about the Welfare Department."), "mpesa")), "welfare-hero", "Welfare Department")
+tabs = "".join(f'<button class="wtab w-{k}" id="tab-{k}" role="tab" aria-controls="panel-{k}" aria-selected="{str(k == "mod").lower()}" tabindex="{0 if k == "mod" else -1}" data-g="{k}"><span class="coin" aria-hidden="true">{k.upper()}</span><b>{t.rsplit(" (", 1)[0]}</b><small>{WD[k][0]}</small></button>' for k, t, l, m in WG)
+panels = "".join(f'<div class="wpanel w-{k}{" on" if k == "mod" else ""}" id="panel-{k}" role="tabpanel" aria-labelledby="tab-{k}"><div class="wtext"><h3>{t}</h3>' + "".join(f"<p>{p}</p>" for p in WD[k][1]) + row(a("Ask about this group", wa(f"Hello, I would like to ask about {t} welfare."), "mpesa"), a("Visit the ministry page", f"ministry-{m}.html", "white")) + '</div><div class="wpics">' + photo("welfare-" + k, t, "zoom lead-pic") + "".join(photo(f"welfare-{k}-{i}", f"{l} {i}", "zoom") for i in range(1, 5)) + "</div></div>" for k, t, l, m in WG)
+b += sec("Choose your welfare group", f'<div class="wshow"><div class="wtabs" role="tablist" aria-label="Welfare groups">{tabs}</div><div class="wstage">{panels}</div></div>', "Select a group to see its details.", ident="groups")
+b += sec("About the department", '<div class="prose"><p>The Welfare Department is the caring arm of our church family. It helps members stand with one another in times of joy and in times of need, putting Christian love into action through prayer, fellowship, encouragement and practical support.</p><p>“Bear ye one another’s burdens, and so fulfil the law of Christ.” Galatians 6:2 (King James Version)</p></div><div style="height:26px"></div>' + cards([("Care", "Noticing when a member is in need and reaching out with compassion."), ("Fellowship", "Building friendships through meeting, praying and sharing life together."), ("Support", "Standing together in celebration, illness, bereavement and hardship.")]))
+b += sec("How to get involved", steps([("Reach out", "Message us or speak to your group leader."), ("Learn more", "Ask how your group’s welfare works and what is expected of members."), ("Join", "Register with your group."), ("Take part", "Attend, pray for one another and help where you can.")]))
 b += sec("Contact the Welfare Department", form("Welfare department enquiry", [("Your name", "text"), ("Phone number", "tel"), ("Welfare group", "select", [t for k, t, l, m in WG]), ("Message", "area")], "Please do not include ID numbers or private medical details."), ident="enquire")
 page("welfare.html", "Welfare Department", "Welfare groups: Men of Destiny, Virtuous Daughters, and Visionary Kings and Queens.", b)
 
