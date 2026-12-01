@@ -115,16 +115,9 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const clock = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 const grid = $('#services');
-/* one card per day: a day with two or more services lists them all in one "main service" card */
-if (grid) [...new Set(C.services.map(s => s.day))].forEach(day => {
-  const list = C.services.filter(s => s.day === day), c = el('article', 'card time');
-  const when = s => `${clock(s.start)} – ${clock(s.end)}`;
-  c.append(el('span', 'day', DAYS[day]));
-  if (list.length === 1) c.append(el('strong', '', when(list[0])), el('h3', '', list[0].name), el('p', '', list[0].text));
-  else {
-    c.classList.add('main-day'); c.append(el('h3', '', `${DAYS[day]} Main Service`));
-    list.forEach(s => { const part = el('div', 'part'); part.append(el('h4', '', s.name), el('strong', '', when(s)), el('p', '', s.text)); c.append(part); });
-  }
+if (grid) C.services.forEach(s => {
+  const c = el('article', 'card time');
+  c.append(el('span', 'day', DAYS[s.day]), el('strong', '', `${clock(s.start)} – ${clock(s.end)}`), el('h3', '', s.name), el('p', '', s.text));
   grid.append(c);
 });
 function nextService() {
