@@ -259,43 +259,40 @@ footer{background:#060c24}
 .rip,.motes,.coinstack,.bars{translate:0 0 80px}
 .bars{right:14px;top:-18px}
 
-/* ===== Glassy 3D buttons with a soft blinking shine ===== */
-.btn:not(.off){--c1:#4d7cff;--c2:#2149e6;--edge:#142f9c;--glow:#2451f5aa;--txt:#fff;
-  position:relative;overflow:hidden;isolation:isolate;color:var(--txt);
-  background:linear-gradient(var(--c1),var(--c2));border:1px solid #ffffff59;border-radius:12px;
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:0 1px 1px #00000040;
-  box-shadow:0 4px 0 var(--edge),0 12px 22px -10px var(--glow),inset 0 1px 0 #ffffff8c,inset 0 -3px 8px #00000030;
-  transition:transform .18s,box-shadow .18s,filter .18s;animation:btnglow 3.4s ease-in-out infinite}
-.btn:not(.off)::before{content:"";position:absolute;inset:0 0 48% 0;z-index:-1;border-radius:11px 11px 40% 40%/11px 11px 14px 14px;
-  background:linear-gradient(#ffffff8f,#ffffff12);pointer-events:none}
-.btn:not(.off)::after{content:"";position:absolute;top:-30%;left:-70%;width:38%;height:160%;z-index:-1;pointer-events:none;
-  background:linear-gradient(100deg,transparent,#ffffffb3,transparent);transform:skewX(-20deg);animation:btnshine 4.4s ease-in-out infinite}
-a.btn:not(.off):hover,button.btn:not(.off):hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.08) saturate(1.1);
-  box-shadow:0 7px 0 var(--edge),0 18px 30px -8px var(--glow),inset 0 1px 0 #ffffffa6,inset 0 -3px 8px #00000030}
-.btn:not(.off):active{transform:translateY(3px) scale(.99)!important;box-shadow:0 1px 0 var(--edge),0 5px 10px -6px var(--glow),inset 0 2px 6px #00000040}
-@keyframes btnshine{0%,52%{left:-70%}100%{left:140%}}
-@keyframes btnglow{50%{box-shadow:0 4px 0 var(--edge),0 14px 32px -4px var(--glow),inset 0 1px 0 #ffffff8c,inset 0 -3px 8px #00000030}}
-.btn.gold:not(.off){--c1:#ffd95a;--c2:#ffad00;--edge:#a86a00;--glow:#ffb800b3;--txt:#2b1b00;text-shadow:0 1px 0 #ffffff66}
-.btn.fb:not(.off){--c1:#3fd0ff;--c2:#0a78e6;--edge:#064d98;--glow:#18b4ffb3}
-.btn.yt:not(.off){--c1:#ff6464;--c2:#d10f0f;--edge:#7a0606;--glow:#ff3030aa}
-.btn.mpesa:not(.off){--c1:#35e585;--c2:#0d8641;--edge:#07582a;--glow:#1fd36baa}
-.btn.white:not(.off){--c1:#ffffff;--c2:#dfe6ff;--edge:#a9b5da;--glow:#ffffff80;--txt:#0a1436;text-shadow:none}
-.btn.ghost:not(.off){--c1:#ffffff;--c2:#e6ebff;--edge:#b3bedc;--glow:#7f93d655;--txt:#18213d;text-shadow:none}
+/* ===== Slim glass buttons: subtle 3D edge, soft shine ===== */
+.btn:not(.off){--c1:#4a78f5;--c2:#2346cf;--edge:#16318f;--glow:#2451f580;--txt:#fff;
+  position:relative;overflow:hidden;isolation:isolate;color:var(--txt);min-height:36px;padding:0 17px;font-size:.86rem;letter-spacing:.01em;
+  background:linear-gradient(var(--c1),var(--c2));border:1px solid #ffffff3d;border-radius:10px;text-shadow:0 1px 1px #00000038;
+  box-shadow:0 2px 0 var(--edge),0 8px 16px -10px var(--glow),inset 0 1px 0 #ffffff59;
+  transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:not(.off)::before{content:"";position:absolute;inset:0 0 52% 0;z-index:-1;pointer-events:none;background:linear-gradient(#ffffff38,#ffffff04)}
+.btn:not(.off)::after{content:"";position:absolute;top:-30%;left:-60%;width:22%;height:160%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,#ffffff5c,transparent);transform:skewX(-20deg);animation:btnshine 6.5s ease-in-out infinite}
+a.btn:not(.off):hover,button.btn:not(.off):hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 4px 0 var(--edge),0 12px 20px -10px var(--glow),inset 0 1px 0 #ffffff73}
+.btn:not(.off):active{transform:translateY(2px)!important;box-shadow:0 0 0 var(--edge),0 3px 8px -5px var(--glow),inset 0 1px 3px #00000040}
+@keyframes btnshine{0%,60%{left:-60%}100%{left:130%}}
+.btn.gold:not(.off){--c1:#ffd24f;--c2:#f0a400;--edge:#a06700;--glow:#ffb80099;--txt:#2b1b00;text-shadow:0 1px 0 #ffffff55}
+.btn.fb:not(.off){--c1:#ff5a6e;--c2:#d1143a;--edge:#7d0a22;--glow:#ff3d5c88}
+.btn.yt:not(.off){--c1:#ff5e5e;--c2:#cf1010;--edge:#780606;--glow:#ff303088}
+.btn.mpesa:not(.off){--c1:#30d97c;--c2:#0d8641;--edge:#07582a;--glow:#1fd36b88}
+.btn.white:not(.off){--c1:#ffffff;--c2:#e1e7ff;--edge:#a9b5da;--glow:#ffffff66;--txt:#0a1436;text-shadow:none}
+.btn.ghost:not(.off){--c1:#ffffff;--c2:#e8ecff;--edge:#b3bedc;--glow:#7f93d644;--txt:#18213d;text-shadow:none}
 .ghost.light:not(.off),.dark .ghost:not(.off),.hero .ghost:not(.off),header .ghost:not(.off),.sec .ghost:not(.off),.phero .ghost:not(.off),.cta .ghost:not(.off){
-  --c1:#ffffff3d;--c2:#ffffff12;--edge:#ffffff26;--glow:#ffffff40;--txt:#fff;text-shadow:0 1px 1px #00000040}
-.sec form.enquiry .ghost:not(.off){--c1:#ffffff;--c2:#e6ebff;--edge:#b3bedc;--glow:#7f93d655;--txt:#18213d;text-shadow:none}
-.cta .primary:not(.off),.givebar .gold:not(.off){--c1:#2a3d8f;--c2:#0a1436;--edge:#000;--glow:#0a1436b3;--txt:#fff;text-shadow:0 1px 1px #00000060}
-.btn.has-wa:not(.off){--c1:#3ee08a;--c2:#0f9d4d;--edge:#08683a;--glow:#25d366aa;--txt:#fff}
-@media(prefers-reduced-motion:reduce){.btn:not(.off),.btn:not(.off)::after{animation:none}}
+  --c1:#ffffff30;--c2:#ffffff0d;--edge:#ffffff1f;--glow:#ffffff33;--txt:#fff;text-shadow:0 1px 1px #00000040;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sec form.enquiry .ghost:not(.off){--c1:#ffffff;--c2:#e8ecff;--edge:#b3bedc;--glow:#7f93d644;--txt:#18213d;text-shadow:none}
+.cta .primary:not(.off),.givebar .gold:not(.off){--c1:#2a3d8f;--c2:#0a1436;--edge:#000;--glow:#0a143699;--txt:#fff;text-shadow:0 1px 1px #00000060}
+.btn.has-wa:not(.off){--c1:#38d681;--c2:#0f9d4d;--edge:#08683a;--glow:#25d36688;--txt:#fff}
+.tools .btn:not(.off){min-height:34px;padding:0 15px;font-size:.84rem}
 
-/* ===== Red blinking LIVE link in the top menu ===== */
-#nav a[href="live.html"],#nav a[href="live.html"]:hover,#nav a[href="live.html"][aria-current]{position:relative;padding-left:28px;padding-right:14px;color:#fff;font-weight:700;border-radius:999px;
-  background:linear-gradient(#ff6a6a,#d10f0f);border:1px solid #ffffff59;text-shadow:0 1px 1px #00000050;
-  box-shadow:0 3px 0 #7a0606,0 8px 18px -6px #ff2d2dcc,inset 0 1px 0 #ffffff80;animation:livepulse 1.5s ease-in-out infinite}
-#nav a[href="live.html"]::before{content:"";position:absolute;left:11px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:livedot 1s ease-in-out infinite}
-#nav a[href="live.html"]:hover{filter:brightness(1.12);transform:translateY(-1px)}
-@keyframes livepulse{0%,100%{box-shadow:0 3px 0 #7a0606,0 0 0 0 #ff2d2d99,0 8px 18px -6px #ff2d2dcc,inset 0 1px 0 #ffffff80;filter:brightness(1)}
-  50%{box-shadow:0 3px 0 #7a0606,0 0 0 8px #ff2d2d00,0 10px 26px -4px #ff2d2d,inset 0 1px 0 #ffffff80;filter:brightness(1.22)}}
-@keyframes livedot{50%{opacity:.15;transform:scale(.7)}}
-@media(max-width:1180px){#nav a[href="live.html"]{align-self:flex-start;margin:4px 0}}
-@media(prefers-reduced-motion:reduce){#nav a[href="live.html"],#nav a[href="live.html"]::before{animation:none}}
+/* ===== LIVE link in the top menu: small red pill with a blinking dot ===== */
+#nav a[href="live.html"],#nav a[href="live.html"]:hover,#nav a[href="live.html"][aria-current]{position:relative;padding:5px 12px 5px 25px;margin:0 4px;
+  color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;line-height:1.4;border-radius:999px;
+  background:linear-gradient(#f25050,#c20d0d);border:1px solid #ffffff40;text-shadow:0 1px 1px #00000050;
+  box-shadow:0 1px 0 #6f0505,0 4px 12px -5px #ff2d2dcc,inset 0 1px 0 #ffffff59;animation:livepulse 1.6s ease-in-out infinite}
+#nav a[href="live.html"]::before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:livedot 1s ease-in-out infinite}
+#nav a[href="live.html"]:hover{filter:brightness(1.1)}
+@keyframes livepulse{0%,100%{box-shadow:0 1px 0 #6f0505,0 0 0 0 #ff2d2d80,0 4px 12px -5px #ff2d2dcc,inset 0 1px 0 #ffffff59}
+  50%{box-shadow:0 1px 0 #6f0505,0 0 0 6px #ff2d2d00,0 4px 14px -3px #ff2d2d,inset 0 1px 0 #ffffff59}}
+@keyframes livedot{50%{opacity:.2;transform:scale(.7)}}
+@media(max-width:1180px){#nav a[href="live.html"]{align-self:flex-start;margin:4px 0;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.btn:not(.off)::after,#nav a[href="live.html"],#nav a[href="live.html"]::before{animation:none}}
