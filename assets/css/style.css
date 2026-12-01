@@ -323,3 +323,9 @@ a.btn:not(.off):hover,button.btn:not(.off):hover{transform:translateY(-2px);filt
 
 /* the built-in cross icon stays hidden (no flash) unless no logo file is found */
 .brand:not(.nologo)>svg{visibility:hidden}
+
+/* fit the longer menu (with Welfare) on smaller laptop screens */
+@media(min-width:1181px) and (max-width:1420px){
+ .bar{width:calc(100% - 20px);gap:8px}#nav{gap:0}#nav a{padding:8px 5px;font-size:.78rem}#nav a[href="live.html"]{padding:5px 9px;margin:0 2px;font-size:.66rem}
+ .brand{gap:7px}.brand b{font-size:.86rem}.brand small{font-size:.68rem}.logo3d img.logo{height:40px;max-width:60px}.tools .btn{padding:0 11px}
+}

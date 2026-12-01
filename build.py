@@ -58,8 +58,8 @@ def hero(title, text, buttons, pic, label):
     decor = DECOR_SHAPES if PAGE.startswith("academy") else DECOR_COINS if PAGE.startswith("sacco") else DECOR_RIPPLE
     return f'<section class="phero"><div class="wrap split"><div class="copy"><h1>{title}</h1><p class="lead">{text}</p>{buttons}</div><div class="stack">{decor}{photo(pic, label, "wide")}</div></div></section>'
 
-NAV = [("Home", "index.html"), ("About", "about.html"), ("Ministries", "ministries.html"), ("Live", "live.html"), ("Sermons", "sermons.html"),
-       ("Krevia Academy", "academy.html"), ("Oasis SACCO", "sacco.html"), ("Gallery", "gallery.html"), ("Contact", "contact.html")]
+NAV = [("Home", "index.html"), ("About", "about.html"), ("Ministries", "ministries.html"), ("Welfare", "welfare.html"), ("Live", "live.html"), ("Sermons", "sermons.html"),
+       ("Krevia Academy", "academy.html"), ("Kabiria Uzima SACCO", "sacco.html"), ("Gallery", "gallery.html"), ("Contact", "contact.html")]
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2451f5"/><path d="M14.4 6h3.2v5h5v3.2h-5V22h-3.2v-7.800h-5V11h5z" fill="#fff"/><path d="M7 25c3-2 6-2 9 0s6 2 9 0" fill="none" stroke="#ffb800" stroke-width="2" stroke-linecap="round"/></svg>'
 
 def page(file, title, desc, body, current=None, extra=""):
@@ -78,8 +78,8 @@ def page(file, title, desc, body, current=None, extra=""):
 <main id="main">{body}</main>
 <div class="cta"><div class="wrap"><h2>Join us this week</h2><div class="row"><a class="btn gold" href="live.html">Watch live</a><a class="btn white" href="services.html">Plan your visit</a><a class="btn mpesa" href="give.html">Give by M-Pesa</a><a class="btn primary" href="contact.html#prayer">Request prayer</a><button class="btn ghost light" id="totop" type="button">Back to top</button></div></div></div>
 <footer><div class="wrap"><div class="cols"><div><b class="fbrand">Oasis of Life</b><p>Kenya Redeemed Church, Riruta, Nairobi. Raising a Christ-like generation since 1990.</p><div class="row"><a class="btn ghost light" data-link="facebook" target="_blank" rel="noopener">Facebook</a><a class="btn ghost light" data-link="youtube" target="_blank" rel="noopener">YouTube</a></div></div>
-{col("Church", [("About us", "about.html"), ("Service times", "services.html"), ("Ministries", "ministries.html"), ("Gallery", "gallery.html"), ("Give", "give.html")])}
-{col("Watch and learn", [("Watch live", "live.html"), ("Sermons", "sermons.html"), ("Krevia Academy", "academy.html"), ("Oasis SACCO", "sacco.html")])}
+{col("Church", [("About us", "about.html"), ("Service times", "services.html"), ("Ministries", "ministries.html"), ("Welfare department", "welfare.html"), ("Gallery", "gallery.html"), ("Give", "give.html")])}
+{col("Watch and learn", [("Watch live", "live.html"), ("Sermons", "sermons.html"), ("Krevia Academy", "academy.html"), ("Kabiria Uzima SACCO", "sacco.html")])}
 <div><h2>Reach us</h2><a data-link="phone"></a><a data-link="email"></a><a data-link="whatsapp" target="_blank" rel="noopener">WhatsApp us</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Kenya+Redeemed+Church+Kabiria+Riruta+Nairobi" target="_blank" rel="noopener">Find us on the map</a></div></div>
 <p class="legal">© <span class="year">2026</span> Kenya Redeemed Church Riruta. All rights reserved.</p></div></footer>
 <div class="float"><a class="pray" href="contact.html#prayer"><i aria-hidden="true"></i>Prayer request</a><a class="wafab" data-link="whatsapp" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="wa-ico" aria-hidden="true"></span></a></div>
@@ -104,7 +104,7 @@ TILES = '<div class="tiles">' + "".join(tile(*t) for t in [
     ("Give", "give.html", "c3", '<path d="M12 20S4 15 4 9a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z"/>'),
     ("Plan a visit", "services.html", "c4", '<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'),
     ("Krevia Academy", "academy.html", "c5", '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/>'),
-    ("Oasis SACCO", "sacco.html", "c6", '<path d="M4 20V10m5 10V6m6 14v-8m5 8V4M2 20h20"/>')]) + "</div>"
+    ("Kabiria Uzima SACCO", "sacco.html", "c6", '<path d="M4 20V10m5 10V6m6 14v-8m5 8V4M2 20h20"/>')]) + "</div>"
 RING = '<div class="stage" id="stage"><div class="ring" id="ring">' + "".join(
     f'<article class="face f{i}"><svg viewBox="0 0 24 24" aria-hidden="true">{m["icon"]}</svg><h3>{e(m["title"])}</h3><p>{e(m["summary"])}</p><a class="btn white" href="ministry-{m["slug"]}.html">Explore</a></article>' for i, m in enumerate(MIN)
 ) + '</div></div><div class="ringctl"><button class="btn gold" id="prev">Previous</button><button class="btn ghost" id="pause" aria-pressed="false">Pause</button><button class="btn gold" id="next3d">Next</button></div>'
@@ -123,10 +123,10 @@ b += sec("Recent messages", '<div class="grid g3 sermons" data-limit="3"></div>'
 b += sec("Our ministries", RING, "Turn the 3D ring and find your place.", "white", more=a("All ministries", "ministries.html", "ghost"))
 b += sec("", '<div class="duo">' + "".join(f'<a class="feature" href="{h}">{photo(p, l)}<div><h3>{t}</h3><p>{x}</p><span class="btn gold">{c}</span></div></a>' for h, p, l, t, x, c in [
     ("academy.html", "academy-hero", "Krevia Academy", "Krevia Academy", "Christian education that builds minds and character.", "Visit the academy"),
-    ("sacco.html", "sacco-hero", "Oasis SACCO", "Oasis SACCO", "Save together, borrow wisely and grow.", "Visit the SACCO")]) + "</div>")
+    ("sacco.html", "sacco-hero", "Kabiria Uzima SACCO", "Kabiria Uzima SACCO", "Save together, borrow wisely and grow.", "Visit the SACCO")]) + "</div>")
 b += sec("Moments from church life", strip("church", "Church life"), more=a("Open the gallery", "gallery.html", "ghost"), cls="white")
 b += sec("", '<div class="givebar"><div><h2>Give your tithe and offering</h2><p>Give by M-Pesa Paybill, at church or through the bank.</p></div>' + a("See how to give", "give.html", "gold") + "</div>")
-page("index.html", "Home", "Kenya Redeemed Church Riruta: service times, live stream, sermons, giving, Krevia Academy and Oasis SACCO.", b, extra='<script src="assets/js/water.js"></script>')
+page("index.html", "Home", "Kenya Redeemed Church Riruta: service times, live stream, sermons, giving, Krevia Academy and Kabiria Uzima SACCO.", b, extra='<script src="assets/js/water.js"></script>')
 
 # ---- ABOUT
 start("about.html")
@@ -180,6 +180,19 @@ for m in MIN:
     b += sec("How to join", form("Joining " + e(m["title"]), [("Your name", "text"), ("Phone number", "tel"), ("Message (optional)", "area")], "You can also visit the welcome desk."), cls="white", ident="join")
     page(f, e(m["title"]), m["summary"], b, "ministries.html")
 
+# ---- WELFARE
+start("welfare.html")
+WG = [("mod", "Men of Destiny (MOD)", "MOD welfare group", "men-of-destiny-mod"),
+      ("vd", "Virtuous Daughters (VD)", "VD welfare group", "virtuous-daughters-vd"),
+      ("vkq", "Visionary Kings and Queens (VKQ)", "VKQ welfare group", "visionary-kings-queens-vkqs")]
+b = hero("Welfare Department", "Our welfare department serves through three groups: MOD, VD and VKQ.", row(a("Choose your group", "#groups"), a("Contact welfare", "#enquire", "ghost")), "welfare-hero", "Welfare Department")
+b += sec("About the department", '<div class="prose"><p>The description of the Welfare Department will be added here.</p></div>')
+b += sec("Our welfare groups", '<div class="grid g3">' + "".join(f'<a class="mcard" href="#{k}">{photo("welfare-" + k, t)}<div><h3>{t}</h3><p>Group description coming soon.</p><span class="link">View group</span></div></a>' for k, t, l, m in WG) + "</div>", ident="groups")
+for k, t, l, m in WG:
+    b += sec(t, '<div class="prose"><p>Details about this welfare group will be added here.</p></div>' + strip("welfare-" + k, l) + row(a("Ask about this group", "#enquire", "gold"), a("Visit the ministry page", f"ministry-{m}.html", "ghost")), ident=k)
+b += sec("Contact the Welfare Department", form("Welfare department enquiry", [("Your name", "text"), ("Phone number", "tel"), ("Welfare group", "select", [t for k, t, l, m in WG]), ("Message", "area")], "Please do not include ID numbers or private medical details."), ident="enquire")
+page("welfare.html", "Welfare Department", "Welfare groups: Men of Destiny, Virtuous Daughters, and Visionary Kings and Queens.", b)
+
 # ---- ACADEMY
 def sub(items, cur): return '<nav class="sub" aria-label="Section"><div class="wrap">' + "".join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}>{t}</a>' for t, h in items) + "</div></nav>"
 
@@ -209,28 +222,28 @@ page("academy-admissions.html", "Academy admissions", "Apply to Krevia Academy."
 # ---- SACCO
 SN = [("Overview", "sacco.html"), ("Join and calculators", "sacco-join.html")]
 start("sacco.html")
-b = hero("Oasis SACCO", "Save with discipline, access development credit and grow through sound stewardship.", row(a("Join the SACCO", "sacco-join.html"), a("Ask a question", "contact.html", "ghost")), "sacco-hero", "Oasis SACCO members") + sub(SN, "sacco.html")
-b += sec("About Oasis SACCO", prose(
-    "Oasis SACCO is a dynamic and member-focused Savings and Credit Cooperative Society dedicated to empowering individuals through accessible, affordable, and innovative financial solutions. Founded on the principles of mutual support and financial inclusion, Oasis SACCO was established to provide a secure platform where members can save consistently, access credit responsibly, and grow economically.",
-    "With a firm commitment to transparency, integrity, and excellence, we offer a wide range of financial products and services tailored to meet the diverse needs of our growing membership base. Whether you’re saving for the future, seeking to expand your business, or pursuing education for your children, Oasis SACCO is your trusted financial partner.",
-    "Driven by a vision to become a leading SACCO in the region, Oasis SACCO embraces modern technology and strategic partnerships to deliver convenient and reliable services. Our operations are guided by cooperative values and a strong governance structure that ensures sustainability and member satisfaction.",
-    "At Oasis SACCO, we believe in the power of collective growth — when our members prosper, we prosper. Join us today and experience financial solutions that are tailored to uplift and transform lives."))
+b = hero("Kabiria Uzima SACCO", "Save with discipline, access development credit and grow through sound stewardship.", row(a("Join the SACCO", "sacco-join.html"), a("Ask a question", "contact.html", "ghost")), "sacco-hero", "Kabiria Uzima SACCO members") + sub(SN, "sacco.html")
+b += sec("About Kabiria Uzima SACCO", prose(
+    "Kabiria Uzima SACCO is a dynamic and member-focused Savings and Credit Cooperative Society dedicated to empowering individuals through accessible, affordable, and innovative financial solutions. Founded on the principles of mutual support and financial inclusion, Kabiria Uzima SACCO was established to provide a secure platform where members can save consistently, access credit responsibly, and grow economically.",
+    "With a firm commitment to transparency, integrity, and excellence, we offer a wide range of financial products and services tailored to meet the diverse needs of our growing membership base. Whether you’re saving for the future, seeking to expand your business, or pursuing education for your children, Kabiria Uzima SACCO is your trusted financial partner.",
+    "Driven by a vision to become a leading SACCO in the region, Kabiria Uzima SACCO embraces modern technology and strategic partnerships to deliver convenient and reliable services. Our operations are guided by cooperative values and a strong governance structure that ensures sustainability and member satisfaction.",
+    "At Kabiria Uzima SACCO, we believe in the power of collective growth — when our members prosper, we prosper. Join us today and experience financial solutions that are tailored to uplift and transform lives."))
 b += sec("What we offer", cards([("Member savings", "Build a regular saving habit with monthly deposits. Ask about dividends."), ("Development credit", "Loans for business, education and housing, subject to SACCO terms."), ("Stewardship training", "Workshops on budgeting, investment and wise use of money.")]), cls="white")
 b += sec("SACCO activities", strip("sacco", "SACCO activity", 8))
 b += sec("Member questions", faq([("Who can join?", "Church members and the wider Riruta community. Ask the desk about eligibility."), ("What does it cost?", "Ask for current entry fees, share capital and minimum savings."), ("When can I borrow?", "This depends on SACCO rules. Please ask the desk.")]) + '<div id="saccoPay"></div>', cls="white")
-page("sacco.html", "Oasis SACCO", "Savings, credit and training.", b)
+page("sacco.html", "Kabiria Uzima SACCO", "Savings, credit and training.", b)
 start("sacco-join.html")
 num = lambda i, l, v: f'<label>{l}<input id="{i}" type="number" min="0" step="any" value="{v}"></label>'
 calc = f'<div class="grid g2"><div class="card calc"><h3>Savings planner</h3>{num("sMonthly", "Monthly saving (KSh)", 2000)}{num("sMonths", "Months", 12)}<output id="sOut"></output><p class="small">Total deposits. Dividends and charges not included.</p></div><div class="card calc"><h3>Loan estimator</h3>{num("lAmount", "Loan amount (KSh)", 50000)}{num("lRate", "Monthly interest rate (%) quoted to you", 1)}{num("lMonths", "Repayment months", 12)}<output id="lOut"></output><p id="lTotal"></p><p class="small">Reducing balance illustration, not an offer. 1% is only an example.</p></div></div>'
-b = hero("Join Oasis SACCO", "Plan your savings, then talk to the SACCO desk.", row(a("Membership enquiry", "#enquire")), "sacco-join", "SACCO desk") + sub(SN, "sacco-join.html")
+b = hero("Join Kabiria Uzima SACCO", "Plan your savings, then talk to the SACCO desk.", row(a("Membership enquiry", "#enquire")), "sacco-join", "SACCO desk") + sub(SN, "sacco-join.html")
 b += sec("How to join", steps([("Ask", "Send the form or visit the desk."), ("Prepare", "The desk will tell you which documents to bring."), ("Register", "Complete the form and pay through official channels only."), ("Save", "Begin regular contributions.")]), cls="white")
 b += sec("Plan your money", calc)
-b += sec("Membership enquiry", form("Oasis SACCO enquiry", [("Your name", "text"), ("Phone number", "tel"), ("I am interested in", "select", ["Membership", "Savings", "A loan", "Training"]), ("Message (optional)", "area")], "Do not include ID, bank or PIN details."), cls="white", ident="enquire")
-page("sacco-join.html", "Join Oasis SACCO", "Membership steps and calculators.", b, "sacco.html")
+b += sec("Membership enquiry", form("Kabiria Uzima SACCO enquiry", [("Your name", "text"), ("Phone number", "tel"), ("I am interested in", "select", ["Membership", "Savings", "A loan", "Training"]), ("Message (optional)", "area")], "Do not include ID, bank or PIN details."), cls="white", ident="enquire")
+page("sacco-join.html", "Join Kabiria Uzima SACCO", "Membership steps and calculators.", b, "sacco.html")
 
 # ---- GALLERY
 start("gallery.html")
-ALBUMS = [("church", "Church building and family"), ("worship", "Sunday worship"), ("events", "Conferences and events"), ("youth", "Youth"), ("children", "Children"), ("men", "Men of Destiny"), ("women", "Virtuous Daughters"), ("outreach", "Community outreach"), ("academy", "Krevia Academy"), ("sacco", "Oasis SACCO")]
+ALBUMS = [("church", "Church building and family"), ("worship", "Sunday worship"), ("events", "Conferences and events"), ("youth", "Youth"), ("children", "Children"), ("men", "Men of Destiny"), ("women", "Virtuous Daughters"), ("outreach", "Community outreach"), ("academy", "Krevia Academy"), ("sacco", "Kabiria Uzima SACCO")]
 b = '<section class="sec top"><div class="wrap"><div class="head"><div><h1>Church gallery</h1><p>Photos from our church, school and community. Select a photo to enlarge it.</p></div></div><div class="chips">' + '<button class="chip" data-album="all" aria-pressed="true">All albums</button>' + "".join(f'<button class="chip" data-album="{k}" aria-pressed="false">{t}</button>' for k, t in ALBUMS) + "</div>"
 b += "".join(f'<div class="album" id="{k}"><h2>{t}</h2>{strip(k, t, 12 if k in ("church", "worship", "events", "academy") else 8)}</div>' for k, t in ALBUMS) + "</div></section>"
 page("gallery.html", "Gallery", "Church, ministry, school and SACCO photos.", b)
@@ -244,7 +257,7 @@ page("give.html", "Give", "Pay tithes and offerings by M-Pesa Paybill.", b)
 # ---- CONTACT
 start("contact.html")
 b = hero("Contact us", "Prayer, pastoral care, or questions about the church, academy or SACCO.", row(a("Call 0726 274 400", "tel:+254726274400"), a("WhatsApp", "https://wa.me/254726274400", "mpesa")), "contact-church", "Church entrance")
-b += sec("Send a message or prayer request", split(form("Prayer request or message from the website", [("Your name", "text"), ("Phone number", "tel"), ("Topic", "select", ["Prayer request", "Visit", "Ministry", "Krevia Academy", "Oasis SACCO"]), ("Message", "area")], ""), '<iframe class="map" title="Map of Riruta, Nairobi" loading="lazy" src="https://maps.google.com/maps?q=Kabiria%20Road%20Riruta%20Nairobi&z=15&output=embed"></iframe><p class="small">The map shows Kabiria Road, Riruta. Call us for exact directions.</p>'), cls="white", ident="prayer")
+b += sec("Send a message or prayer request", split(form("Prayer request or message from the website", [("Your name", "text"), ("Phone number", "tel"), ("Topic", "select", ["Prayer request", "Visit", "Ministry", "Krevia Academy", "Kabiria Uzima SACCO"]), ("Message", "area")], ""), '<iframe class="map" title="Map of Riruta, Nairobi" loading="lazy" src="https://maps.google.com/maps?q=Kabiria%20Road%20Riruta%20Nairobi&z=15&output=embed"></iframe><p class="small">The map shows Kabiria Road, Riruta. Call us for exact directions.</p>'), cls="white", ident="prayer")
 page("contact.html", "Contact", "Phone, WhatsApp, map and prayer requests.", b)
 start("404.html")
 page("404.html", "Page not found", "Page not found.", sec("This page may have moved", row(a("Go to the home page", "index.html")), cls="top"))

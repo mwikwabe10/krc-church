@@ -115,7 +115,7 @@ sacco-5.jpg                      sacco.html: SACCO activity 5
 sacco-6.jpg                      sacco.html: SACCO activity 6
 sacco-7.jpg                      sacco.html: SACCO activity 7
 sacco-8.jpg                      sacco.html: SACCO activity 8
-sacco-hero.jpg                   index.html: Oasis SACCO
+sacco-hero.jpg                   index.html: Kabiria Uzima SACCO
 sacco-join.jpg                   sacco-join.html: SACCO desk
 senior-elder-1.jpg               about.html: Senior Elder 1
 senior-elder-2.jpg               about.html: Senior Elder 2
@@ -132,6 +132,22 @@ teaching-6.jpg                   ministry-teaching-discipleship-ministry.html: T
 teaching-7.jpg                   ministry-teaching-discipleship-ministry.html: Teaching & Discipleship Ministry 7
 teaching-8.jpg                   ministry-teaching-discipleship-ministry.html: Teaching & Discipleship Ministry 8
 visit-welcome.jpg                services.html: Welcome team
+welfare-hero.jpg                 welfare.html: Welfare Department
+welfare-mod.jpg                  welfare.html: Men of Destiny (MOD)
+welfare-mod-1.jpg                welfare.html: MOD welfare group 1
+welfare-mod-2.jpg                welfare.html: MOD welfare group 2
+welfare-mod-3.jpg                welfare.html: MOD welfare group 3
+welfare-mod-4.jpg                welfare.html: MOD welfare group 4
+welfare-vd.jpg                   welfare.html: Virtuous Daughters (VD)
+welfare-vd-1.jpg                 welfare.html: VD welfare group 1
+welfare-vd-2.jpg                 welfare.html: VD welfare group 2
+welfare-vd-3.jpg                 welfare.html: VD welfare group 3
+welfare-vd-4.jpg                 welfare.html: VD welfare group 4
+welfare-vkq.jpg                  welfare.html: Visionary Kings and Queens (VKQ)
+welfare-vkq-1.jpg                welfare.html: VKQ welfare group 1
+welfare-vkq-2.jpg                welfare.html: VKQ welfare group 2
+welfare-vkq-3.jpg                welfare.html: VKQ welfare group 3
+welfare-vkq-4.jpg                welfare.html: VKQ welfare group 4
 women-1.jpg                      ministry-virtuous-daughters-vd.html: Virtuous Daughters 1
 women-2.jpg                      ministry-virtuous-daughters-vd.html: Virtuous Daughters 2
 women-3.jpg                      ministry-virtuous-daughters-vd.html: Virtuous Daughters 3

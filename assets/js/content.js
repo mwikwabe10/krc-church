@@ -155,7 +155,7 @@ window.CHURCH = {
     "home-2": "",   // Church family
     "home-3": "",   // Prayer
     "home-hero": "",   // large top picture (optional; replaces the 3D water scene)
-    "sacco-hero": "",   // Oasis SACCO
+    "sacco-hero": "",   // Kabiria Uzima SACCO
 
     // ministries.html
     "ministries-hero": "",   // Ministries together
@@ -238,6 +238,24 @@ window.CHURCH = {
     "sacco-6": "",   // SACCO activity 6
     "sacco-7": "",   // SACCO activity 7
     "sacco-8": "",   // SACCO activity 8
+
+    // welfare.html
+    "welfare-hero": "",   // Welfare Department
+    "welfare-mod": "",   // MOD card
+    "welfare-vd": "",   // VD card
+    "welfare-vkq": "",   // VKQ card
+    "welfare-mod-1": "",   // MOD welfare group 1
+    "welfare-mod-2": "",   // MOD welfare group 2
+    "welfare-mod-3": "",   // MOD welfare group 3
+    "welfare-mod-4": "",   // MOD welfare group 4
+    "welfare-vd-1": "",   // VD welfare group 1
+    "welfare-vd-2": "",   // VD welfare group 2
+    "welfare-vd-3": "",   // VD welfare group 3
+    "welfare-vd-4": "",   // VD welfare group 4
+    "welfare-vkq-1": "",   // VKQ welfare group 1
+    "welfare-vkq-2": "",   // VKQ welfare group 2
+    "welfare-vkq-3": "",   // VKQ welfare group 3
+    "welfare-vkq-4": "",   // VKQ welfare group 4
 
     // services.html
     "visit-welcome": "",   // Welcome team
