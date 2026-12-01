@@ -10,9 +10,10 @@ window.CHURCH = {
 
   /* Weekly services. day: 0 = Sunday ... 6 = Saturday. Times use 24-hour clock. */
   services: [
-    { name: "1st Celebration & Discipleship", day: 0, start: "08:00", end: "10:15", text: "Intercessory prayer, Bible study classes and morning worship." },
-    { name: "2nd Family Oasis Service",       day: 0, start: "10:30", end: "13:00", text: "Praise and worship, Children’s Church and the Word." },
-    { name: "Wednesday Prayer & Word",        day: 3, start: "17:30", end: "19:30", text: "Midweek renewal, fellowship and prayer." }
+    { name: "1st Service", day: 0, start: "08:00", end: "10:30", text: "Intercessory prayer, Praise and worship, Word." },
+    { name: "2nd Service",       day: 0, start: "10:30", end: "13:00", text: "Praise and worship, Word." },
+    { name: "Wednesday Prayer",        day: 3, start: "18:00", end: "19:30", text: "Midweek renewal, fellowship and prayer." },
+    { name: "Friday Service",        day: 3, start: "18:45", end: "20:00", text: "Homecells gathering." }
   ],
 
   /* GIVING. Type the numbers between the quotes. Empty numbers show "to be added".
