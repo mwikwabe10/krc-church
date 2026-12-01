@@ -48,7 +48,7 @@ window.CHURCH = {
   /* SERMONS. Newest first. Copy one line, remove the // and fill it in.
      url can be a YouTube or Facebook video link. date is YYYY-MM-DD. */
   sermons: [
-    // { title: "Message title", speaker: "Preacher's name", date: "2026-11-29", series: "Series name", url: "https://www.youtube.com/watch?v=XXXXXXXXXXX" },
+{ title: "Faith-Believing what God has promised", speaker: "Eld. Hon. Cosmas", date: "2026-09-27", series: "faith", url: "https://www.youtube.com/watch?v=88nGeoq-edw&t=1014s" },
   ],
 
   /* PHOTO LINKS: paste a direct image link between the quotes for any photo.
