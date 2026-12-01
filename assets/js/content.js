@@ -37,9 +37,9 @@ window.CHURCH = {
   /* LIVE STREAM AND SOCIAL LINKS */
   facebookPage: "https://www.facebook.com/p/Kenya-Redeemed-Church-Riruta-Oasis-of-Life-100071130693009/",
   academyFacebook: "https://www.facebook.com/share/1Ktnik2McG/",   // Krevia Academy Facebook page link. Paste it here; buttons appear on the Academy pages.
-  youtubeChannel: "",     // e.g. "https://www.youtube.com/@YourChannel"
+  youtubeChannel: "https://www.youtube.com/@kenyaredeemedchurchriruta3521/streams",     // e.g. "https://www.youtube.com/@YourChannel"
   live: {
-    youtubeVideo: "",     // link of today's YouTube live video
+    youtubeVideo: "https://www.youtube.com/watch?v=L9c0uAVHvdY",     // link of today's YouTube live video
     youtubeChannelId: "", // OR the channel ID starting "UC..." (shows whatever is live)
     facebookVideo: ""     // link of today's Facebook live video
   },
