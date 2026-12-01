@@ -265,21 +265,21 @@ window.CHURCH = {
   /* LEADER NAMES: type each leader's name; it shows under their photo with the role.
      Example: "senior-pastor-1": "Rev. Jane Doe". Leave "" to show the role only. */
   leaderNames: {
-    "associate-pastor-1": "",
-    "associate-pastor-2": "",
-    "associate-pastor-3": "",
-    "associate-pastor-4": "",
-    "elder-1": "",
-    "elder-2": "",
+    "associate-pastor-1": "Pst. Mrs. Cosmas",
+    "associate-pastor-2": "Pst. Sandei",
+    "associate-pastor-3": "Pst. ",
+    "associate-pastor-4": "Pst. Vivian",
+    "elder-1": "Eld. Hon. Cosmas Ayecko",
+    "elder-2": "Eld. Zacharia Mwai",
     "elder-3": "",
     "elder-4": "",
-    "rev-1": "",
+    "rev-1": "Rev. Dr. John Njenga",
     "senior-elder-1": "",
     "senior-elder-2": "",
-    "senior-elder-3": "",
+    "senior-elder-3": "Eld. Kioko",
     "senior-elder-4": "",
-    "senior-pastor-1": "",
-    "senior-pastor-2": ""
+    "senior-pastor-1": "Pst. Milton Ndolo",
+    "senior-pastor-2": "Pst. Maurice Barasa"
   },
 
   /* PHOTOS: put files in assets/photos using the names in PHOTO-LIST.txt.
