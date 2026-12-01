@@ -318,3 +318,6 @@ a.btn:not(.off):hover,button.btn:not(.off):hover{transform:translateY(-2px);filt
 .heroimg.on:not(.vid):not(.gif){animation:cover-drift 26s ease-in-out infinite alternate}
 @keyframes cover-drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,-1%,0)}}
 @media(prefers-reduced-motion:reduce){.heroimg.on{animation:none}}
+
+/* the built-in cross icon stays hidden (no flash) unless no logo file is found */
+.brand:not(.nologo)>svg{visibility:hidden}
