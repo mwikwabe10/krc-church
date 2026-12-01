@@ -300,3 +300,5 @@ a.btn:not(.off):hover,button.btn:not(.off):hover{transform:translateY(-2px);filt
 
 /* Watch on Facebook = blue, Ask for prayer = violet */
 .btn.prayer:not(.off){--c1:#a77bff;--c2:#6a2fd8;--edge:#3c1790;--glow:#8b5cf688}
+
+.brand img.logo{height:44px;width:auto;max-width:90px;object-fit:contain;flex:none}
