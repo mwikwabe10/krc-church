@@ -76,7 +76,7 @@ $$('[data-photo]').forEach(f => tryImage(f.dataset.photo, img => {
     f.onclick = open; f.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } };
   }
 }, () => {
-  if (C.showEmptyPhotoSlots) return;
+  if (C.showEmptyPhotoSlots || f.closest('.phero')) return;   /* page tops keep their icon */
   const box = f.parentElement; f.classList.add('gone');
   if (box.classList.contains('shots') && $$('.ph:not(.gone)', box).length === 0) (box.closest('.album') || box.closest('section')).hidden = true;
 }));

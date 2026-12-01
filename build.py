@@ -53,12 +53,22 @@ DECOR_SHAPES = '<div class="gyro" aria-hidden="true"><i></i><i></i><i></i></div>
 DECOR_RIPPLE = '<div class="rip" aria-hidden="true"><i></i><i></i><i></i><b></b></div><div class="rip rip2" aria-hidden="true"><i></i><i></i><i></i></div><div class="motes" aria-hidden="true">' + "<b></b>" * 6 + '</div>'
 DECOR_COINS = '<div class="coinstack" aria-hidden="true"><i></i><i></i><i></i></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
 
-def hero(title, text, buttons, pic, label):
+# Line icons shown at the top of a page until a photo is uploaded for it.
+EMBLEMS = {"welfare": '<path d="M12 20s-7.5-4.6-7.5-10.2A4 4 0 0 1 12 7.5a4 4 0 0 1 7.5 2.3C19.500 15.400 12 20 12 20z"/>',
+    "about": '<path d="M12 3v18M6.500 8.500h11"/>',
+    "services": '<path d="M12 21s-6.500-5.800-6.500-11a6.500 6.500 0 0 1 13 0c0 5.200-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>',
+    "academy": '<path d="M2.500 9 12 4.500 21.500 9 12 13.500zM6.500 11v5c3 2.500 8 2.500 11 0v-5M21.500 9v6"/>',
+    "sacco": '<path d="M4 20h16M6.500 17v-4M12 17V9M17.500 17V5"/>',
+    "contact": '<path d="M4 5h16v11H10l-5 4v-4H4zM8 10.500h8"/>'}
+def icon(paths): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{paths}</svg>'
+
+def hero(title, text, buttons, pic, label, art=None):
+    PHOTOS.setdefault(pic, f"{PAGE}: {label}")
     # Each part of the site has its own page-top design (see the "Page-top designs" rules in style.css).
     kind = next((k for k in ("welfare", "about", "services", "ministr", "academy", "sacco", "contact") if PAGE.startswith(k)), "about")
     decor = {"academy": DECOR_SHAPES, "sacco": DECOR_COINS,
              "welfare": '<div class="medals" aria-hidden="true"><i class="w-mod">MOD</i><i class="w-vd">VD</i><i class="w-vkq">VKQ</i></div>'}.get(kind, "")
-    return f'<section class="phero h-{kind}"><div class="wrap split"><div class="copy"><h1>{title}</h1><p class="lead">{text}</p>{buttons}</div><div class="stack">{decor}{photo(pic, label, "wide")}</div></div></section>'
+    return f'<section class="phero h-{kind}"><div class="wrap split"><div class="copy"><h1>{title}</h1><p class="lead">{text}</p>{buttons}</div><div class="stack">{decor}<figure class="ph wide" data-photo="{pic}" data-label="{label}">{art or '<div class="emblem">' + icon(EMBLEMS[kind]) + '</div>'}</figure></div></div></section>'
 
 NAV = [("Home", "index.html"), ("About", "about.html"), ("Ministries", "ministries.html"), ("Welfare", "welfare.html"), ("Live", "live.html"), ("Sermons", "sermons.html"),
        ("Krevia Academy", "academy.html"), ("Kabiria Uzima SACCO", "sacco.html"), ("Gallery", "gallery.html"), ("Contact", "contact.html")]
@@ -170,13 +180,13 @@ page("sermons.html", "Sermons", "Previous sermons and messages.", b)
 
 # ---- MINISTRIES
 start("ministries.html")
-b = hero("Our ministries", "Six ministries that equip every generation.", row(a("Join a ministry", "contact.html")), "ministries-hero", "Ministries together")
+b = hero("Our ministries", "Six ministries that equip every generation.", row(a("Join a ministry", "contact.html")), "ministries-hero", "Ministries together", '<div class="tiles">' + "".join(f'<a href="ministry-{m["slug"]}.html">{icon(m["icon"])}<span>{e(m["title"])}</span></a>' for m in MIN) + "</div>")
 b += sec("Find your place", ministry_cards(True), cls="white")
 page("ministries.html", "Ministries", "Worship, teaching, youth, children, men and women.", b)
 for m in MIN:
     f = f'ministry-{m["slug"]}.html'; start(f)
     focus = [x.strip(" .").removeprefix("and ").capitalize() for x in m["focus"].split(",")]
-    b = hero(e(m["title"]), e(m["summary"]), row(a("Join this ministry", "#join"), a("All ministries", "ministries.html", "ghost")), "ministry-" + m["key"], m["title"])
+    b = hero(e(m["title"]), e(m["summary"]), row(a("Join this ministry", "#join"), a("All ministries", "ministries.html", "ghost")), "ministry-" + m["key"], m["title"], '<div class="emblem">' + icon(m["icon"]) + "</div>")
     b += sec("What we focus on", '<ul class="pills">' + "".join(f"<li>{e(x)}</li>" for x in focus) + "</ul><p>Ask the ministry leaders when and where each activity meets.</p>", cls="white")
     b += sec("Activity photos", strip(m["key"], m["title"].split(" (")[0], 8))
     b += sec("How to join", form("Joining " + e(m["title"]), [("Your name", "text"), ("Phone number", "tel"), ("Message (optional)", "area")], "You can also visit the welcome desk."), cls="white", ident="join")
