@@ -289,8 +289,8 @@ window.CHURCH = {
     "senior-elder-2": "",
     "senior-elder-3": "Eld. Kioko",
     "senior-elder-4": "",
-    "senior-pastor-1": "Pst. Milton Ndolo",
-    "senior-pastor-2": "Pst. Maurice Barasa"
+    "senior-pastor-1": "Snr. Pst. Milton Ndolo",
+    "senior-pastor-2": "Snr. Pst. Maurice Barasa"
   },
 
   /* PHOTOS: put files in assets/photos using the names in PHOTO-LIST.txt.
