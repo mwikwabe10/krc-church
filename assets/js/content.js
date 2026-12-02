@@ -42,7 +42,7 @@ window.CHURCH = {
      Optional: add  area: "Kabiria"  to show where it meets (copy the idea from the first line). Delete "Leader name" lines you do not need. */
   homecells: [
     { name: "Shiloh", leaders: ["Leader name", "Leader name"] },
-    { name: "Bethlehem", leaders: ["Leader name", "Leader name"] },
+    { name: "Bethlehem", leaders: ["Pst. Angeline", "Dcness. Mary Karuri"] },
     { name: "Jericho", leaders: ["Leader name", "Leader name"] },
     { name: "Rehoboth", leaders: ["Leader name", "Leader name"] },
     { name: "Judea", leaders: ["Leader name", "Leader name"] },
