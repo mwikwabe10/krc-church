@@ -8,6 +8,11 @@ window.CHURCH = {
   phoneInternational: "254726274400",
   email: "info@kenyaredeemedchurchriruta.co.ke",
 
+  /* FORMS: to deliver messages straight to the church inbox (the sender needs no email app),
+     paste your form link and key below. See the steps given with this update. Leave "" to use the email app instead. */
+  formEndpoint: "",     // e.g. "https://api.web3forms.com/submit"
+  formAccessKey: "",    // the access key the form service emails to info@kenyaredeemedchurchriruta.co.ke
+
   /* Weekly services. day: 0 = Sunday ... 6 = Saturday. Times use 24-hour clock. */
   services: [
     { name: "1st Service", day: 0, start: "08:00", end: "10:30", text: "Intercessory prayer, Praise and worship, Word."},
@@ -32,6 +37,19 @@ window.CHURCH = {
       { q: "When can I borrow?", a: "This depends on SACCO rules. Please ask the desk." }
     ]
   },
+
+  /* HOMECELLS: type each homecell's name and its two leaders between the quotes.
+     Optional: add  area: "Kabiria"  to show where it meets (copy the idea from the first line). Delete "Leader name" lines you do not need. */
+  homecells: [
+    { name: "Homecell 1", leaders: ["Leader name", "Leader name"] },
+    { name: "Homecell 2", leaders: ["Leader name", "Leader name"] },
+    { name: "Homecell 3", leaders: ["Leader name", "Leader name"] },
+    { name: "Homecell 4", leaders: ["Leader name", "Leader name"] },
+    { name: "Homecell 5", leaders: ["Leader name", "Leader name"] },
+    { name: "Homecell 6", leaders: ["Leader name", "Leader name"] },
+    { name: "Homecell 7", leaders: ["Leader name", "Leader name"] },
+    { name: "Homecell 8", leaders: ["Leader name", "Leader name"] }
+  ],
 
   /* GIVING. Type the numbers between the quotes. Empty numbers show "to be added".
      Have the treasurer check every digit, then send a small test payment. */
@@ -60,8 +78,9 @@ window.CHURCH = {
   logoHideText: false,  // true = hide the church name beside the logo (if your logo already contains the name)
   youtubeChannel: "https://www.youtube.com/@kenyaredeemedchurchriruta3521/streams",     // e.g. "https://www.youtube.com/@YourChannel"
   live: {
-    //youtubeVideo: "https://www.youtube.com/watch?v=L9c0uAVHvdY",     // link of today's YouTube live video
-    youtubeChannelId: "UCmbMoeGuv3zNllEfbY_8DcA", // OR the channel ID starting "UC..." (shows whatever is live)
+    alwaysShow: false,    // true = always show the video player, even outside service times
+    youtubeVideo: "https://www.youtube.com/watch?v=L9c0uAVHvdY",     // link of today's YouTube live video
+    youtubeChannelId: "", // OR the channel ID starting "UC..." (shows whatever is live)
     facebookVideo: "https://www.facebook.com/100071130693009/videos/1492978956118051"     // link of today's Facebook live video
   },
 

@@ -172,16 +172,31 @@ if (player) {
   if (ytId(L.youtubeVideo)) sources.push(['YouTube', () => embed(L.youtubeVideo, 'Live service on YouTube')]);
   else if (/^UC[\w-]{22}$/.test(L.youtubeChannelId)) sources.push(['YouTube', () => frame('https://www.youtube.com/embed/live_stream?channel=' + L.youtubeChannelId, 'Live service on YouTube')]);
   if (isFb(L.facebookVideo)) sources.push(['Facebook', () => embed(L.facebookVideo, 'Live service on Facebook')]);
-  const screen = el('div', 'screen'), tabs = el('div', 'chips');
-  const pick = i => { screen.replaceChildren(sources[i][1]()); $$('button', tabs).forEach((b, j) => b.setAttribute('aria-pressed', i === j)); };
-  sources.forEach(([name], i) => { const b = el('button', 'chip', name); b.onclick = () => pick(i); tabs.append(b); });
-  player.append(screen); if (sources.length > 1) player.append(tabs);
-  if (sources.length) pick(0);
-  else {
-    const off = el('div', 'offair');
-    off.append(el('span', 'play'), el('h3', '', 'The live video will appear here'), el('p', '', 'Watch on our Facebook page in the meantime.'), link('Open Facebook', C.facebookPage, 'btn primary'));
-    screen.append(off);
-  }
+  /* the player shows from 30 minutes before a service until 1 hour after it ends (Nairobi time); the rest of the week visitors see a friendly message */
+  const liveNow = () => {
+    const d = new Date(Date.now() + 3 * 3600e3), now = d.getUTCDay() * 1440 + d.getUTCHours() * 60 + d.getUTCMinutes();
+    return C.services.some(s => { const a = s.day * 1440 + mins(s.start), len = mins(s.end) - mins(s.start); return (now - (a - 30) + 10080) % 10080 < len + 90; });
+  };
+  let mode = '';
+  const showPlayer = () => {
+    mode = 'live';
+    const screen = el('div', 'screen'), tabs = el('div', 'chips');
+    const pick = i => { screen.replaceChildren(sources[i][1]()); $$('button', tabs).forEach((b, j) => b.setAttribute('aria-pressed', i === j)); };
+    sources.forEach(([name], i) => { const b = el('button', 'chip', name); b.onclick = () => pick(i); tabs.append(b); });
+    player.replaceChildren(screen, ...(sources.length > 1 ? [tabs] : [])); pick(0);
+  };
+  const showOffAir = () => {
+    mode = 'off';
+    const n = nextService(), off = el('div', 'offair'), screen = el('div', 'screen'), acts = el('div', 'row');
+    const when = n ? `${DAYS[n.s.day]}, ${clock(n.s.start)} (Nairobi time)` : '';
+    off.append(el('span', 'pulse'), el('h3', '', 'We are not live right now'),
+      el('p', '', when ? `Our next service is ${n.s.name}, ${when}. The video will appear on this page when we go live.` : 'The video will appear on this page when we go live.'));
+    acts.append(link('Watch past messages', 'sermons.html', 'btn primary'), link('Open Facebook', C.facebookPage, 'btn ghost light'));
+    if (sources.length) { const b = el('button', 'btn ghost light', 'Already live? Show the video'); b.type = 'button'; b.onclick = showPlayer; acts.append(b); }
+    off.append(acts); screen.append(off); player.replaceChildren(screen);
+  };
+  const refresh = () => { const want = sources.length && (L.alwaysShow || liveNow()) ? 'live' : 'off'; if (want !== mode) (want === 'live' ? showPlayer : showOffAir)(); };
+  refresh(); setInterval(refresh, 60000);
 }
 $$('.watchlinks').forEach(box => {
   box.append(link('Watch on Facebook', C.live.facebookVideo || C.facebookPage, 'btn fb'));
@@ -271,14 +286,26 @@ function album(key) {
 $$('[data-album]').forEach(b => b.onclick = () => album(b.dataset.album));
 if ($('.album') && location.hash) album(location.hash.slice(1));
 
-/* enquiry forms */
-$$('form.enquiry').forEach(f => f.addEventListener('submit', ev => {
+/* enquiry forms: WhatsApp, or straight to the church inbox (no email app needed) when formEndpoint is set in content.js */
+const direct = !!(C.formEndpoint && /^https:\/\//.test(C.formEndpoint));
+if (direct) $$('form.enquiry button[value="email"]').forEach(b => b.textContent = 'Send to church');
+$$('form.enquiry').forEach(f => f.addEventListener('submit', async ev => {
   ev.preventDefault();
-  const via = ev.submitter?.value || 'email', subject = f.dataset.subject;
+  const via = ev.submitter?.value || 'email', subject = f.dataset.subject, status = $('.status', f);
   const text = [...new FormData(f)].filter(([k, v]) => k !== 'via' && v.trim()).map(([k, v]) => `${k.replace(' (optional)', '')}: ${v}`).join('\n');
-  if (via === 'whatsapp') window.open(`https://wa.me/${C.phoneInternational}?text=${encodeURIComponent(subject + '\n' + text)}`, '_blank', 'noopener');
-  else location.href = `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-  $('.status', f).textContent = `Now press send in ${via === 'whatsapp' ? 'WhatsApp' : 'your email app'}. If nothing opened, call ${C.phone}.`;
+  if (via === 'whatsapp') { window.open(`https://wa.me/${C.phoneInternational}?text=${encodeURIComponent(subject + '\n' + text)}`, '_blank', 'noopener'); status.textContent = 'Now press send in WhatsApp. If nothing opened, call ' + C.phone + '.'; return; }
+  if (!direct) { location.href = `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`; status.textContent = `Now press send in your email app. If nothing opened, call ${C.phone}.`; return; }
+  const data = new FormData(f); data.delete('via');
+  data.append('subject', subject); data.append('from_name', 'Kenya Redeemed Church website'); data.append('botcheck', '');
+  if (C.formAccessKey) data.append('access_key', C.formAccessKey);
+  const btn = ev.submitter, label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending...'; status.textContent = '';
+  try {
+    const r = await fetch(C.formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.success === false || j.ok === false) throw new Error('failed');
+    f.reset(); status.textContent = 'Thank you. Your message has been sent to the church. We will get back to you.';
+  } catch { status.textContent = 'Sorry, we could not send that. Please use WhatsApp or call ' + C.phone + '.'; }
+  btn.disabled = false; btn.textContent = label;
 }));
 
 /* back to top */
@@ -342,4 +369,20 @@ $$('[data-faq]').forEach(box => {
   const items = ((C.questions || {})[box.dataset.faq] || []).filter(x => x && x.q && x.a);
   if (!items.length) return;
   box.replaceChildren(...items.map(x => { const d = el('details'), s = el('summary', '', x.q); d.append(s, el('p', '', x.a)); return d; }));
+});
+
+/* homecells: one card per homecell, from content.js (homecells) */
+const cellBox = $('#homecells');
+if (cellBox) (C.homecells || []).forEach((h, i) => {
+  const c = el('article', 'cell c' + (i % 8)), top = el('div', 'celltop');
+  top.append(el('span', 'cellno', String(i + 1)), el('h3', '', h.name || 'Homecell ' + (i + 1)));
+  c.append(top);
+  if (h.area) c.append(el('p', 'cellarea', h.area));
+  const people = el('ul', 'leaders');
+  (h.leaders || []).filter(Boolean).forEach(n => {
+    const li = el('li'), ini = n.replace(/^(Pst|Eld|Rev|Dr|Mr|Mrs|Ms|Hon|Snr)\.?\s+/gi, '').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    li.append(el('i', '', ini || '?'), el('span', '', n)); people.append(li);
+  });
+  c.append(el('small', '', (h.leaders || []).length > 1 ? 'Leaders' : 'Leader'), people);
+  cellBox.append(c);
 });
