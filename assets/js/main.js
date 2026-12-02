@@ -119,7 +119,11 @@ const grid = $('#services');
 if (grid) [...new Set(C.services.map(s => s.day))].forEach(day => {
   const list = C.services.filter(s => s.day === day), c = el('article', 'card time');
   const when = s => `${clock(s.start)} – ${clock(s.end)}`;
-  c.append(el('span', 'day', DAYS[day]));
+  const today = new Date(Date.now() + 3 * 3600e3).getUTCDay() === day;   /* Nairobi time */
+  if (today) c.classList.add('today');
+  const medal = el('span', 'medal'); medal.setAttribute('aria-hidden', 'true');
+  medal.innerHTML = { 0: '<svg viewBox="0 0 24 24"><path d="M12 3v18M6 9h12"/></svg>', 3: '<svg viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>', 5: '<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg>' }[day] || '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  c.append(medal, el('span', 'day', today ? DAYS[day] + ' · Today' : DAYS[day]));
   if (list.length === 1) c.append(el('strong', '', when(list[0])), el('h3', '', list[0].name), el('p', '', list[0].text));
   else {
     c.classList.add('main-day'); c.append(el('h3', '', `${DAYS[day]} Main Service`));
