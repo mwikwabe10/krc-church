@@ -188,10 +188,10 @@ if (player) {
   const showOffAir = () => {
     mode = 'off';
     const n = nextService(), off = el('div', 'offair'), screen = el('div', 'screen'), acts = el('div', 'row');
-    const when = n ? `${DAYS[n.s.day]}, ${clock(n.s.start)} (Nairobi time)` : '';
+    const when = n ? `${n.s.name.includes(DAYS[n.s.day]) ? '' : DAYS[n.s.day] + ' '}${clock(n.s.start)}` : '';
     off.append(el('span', 'pulse'), el('h3', '', 'We are not live right now'),
-      el('p', '', when ? `Our next service is ${n.s.name}, ${when}. The video will appear on this page when we go live.` : 'The video will appear on this page when we go live.'));
-    acts.append(link('Watch past messages', 'sermons.html', 'btn primary'), link('Open Facebook', C.facebookPage, 'btn ghost light'));
+      el('p', '', n ? `Next: ${n.s.name}, ${when} (Nairobi time). The video appears here when we go live.` : 'The video appears here when we go live.'));
+    acts.append(link('Watch past messages', 'sermons.html', 'btn primary'));
     if (sources.length) { const b = el('button', 'btn ghost light', 'Already live? Show the video'); b.type = 'button'; b.onclick = showPlayer; acts.append(b); }
     off.append(acts); screen.append(off); player.replaceChildren(screen);
   };

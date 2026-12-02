@@ -41,14 +41,14 @@ window.CHURCH = {
   /* HOMECELLS: type each homecell's name and its two leaders between the quotes.
      Optional: add  area: "Kabiria"  to show where it meets (copy the idea from the first line). Delete "Leader name" lines you do not need. */
   homecells: [
-    { name: "Homecell 1", leaders: ["Leader name", "Leader name"] },
-    { name: "Homecell 2", leaders: ["Leader name", "Leader name"] },
-    { name: "Homecell 3", leaders: ["Leader name", "Leader name"] },
-    { name: "Homecell 4", leaders: ["Leader name", "Leader name"] },
-    { name: "Homecell 5", leaders: ["Leader name", "Leader name"] },
-    { name: "Homecell 6", leaders: ["Leader name", "Leader name"] },
-    { name: "Homecell 7", leaders: ["Leader name", "Leader name"] },
-    { name: "Homecell 8", leaders: ["Leader name", "Leader name"] }
+    { name: "Shiloh", leaders: ["Leader name", "Leader name"] },
+    { name: "Bethlehem", leaders: ["Leader name", "Leader name"] },
+    { name: "Jericho", leaders: ["Leader name", "Leader name"] },
+    { name: "Rehoboth", leaders: ["Leader name", "Leader name"] },
+    { name: "Judea", leaders: ["Leader name", "Leader name"] },
+    { name: "Jerusalem", leaders: ["Leader name", "Leader name"] },
+    { name: "Samaria", leaders: ["Leader name", "Leader name"] },
+    { name: "Bethany", leaders: ["Leader name", "Leader name"] }
   ],
 
   /* GIVING. Type the numbers between the quotes. Empty numbers show "to be added".

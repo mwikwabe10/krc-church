@@ -535,9 +535,6 @@ a.itile:hover,a.itile:focus-visible{transform:translateY(-5px) rotateX(6deg)}
 .offair .row{justify-content:center;margin-top:10px}
 @media(max-width:600px){.offair{padding:12px;gap:6px}.offair h3{font-size:1.15rem}.offair p{font-size:.85rem}.offair .btn{min-height:32px;font-size:.78rem;padding:0 11px}}
 
-.cellband{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding:16px 20px;border-radius:20px;color:#fff;background:linear-gradient(120deg,#4d82ff,#7a3fd0 55%,#f76aa6);border:1px solid #ffffff59;box-shadow:inset 0 2px 0 #ffffff66,0 7px 0 #2d1470,0 22px 28px -14px #000a;transition:transform .2s}
-.cellband:hover{transform:translateY(-3px)}.cellband b{font:700 1.2rem Outfit,sans-serif}.cellband span{flex:1;min-width:220px;opacity:.95}
-.cellband i{font-style:normal;font-weight:700;padding:7px 14px;border-radius:999px;background:#0000004d;border:1px solid #ffffff59}
 /* compact homecell cards */
 .cells{gap:16px}
 .cell{padding:14px 14px 16px;gap:4px;border-radius:20px;box-shadow:inset 0 2px 0 #ffffff66,0 6px 0 var(--d),0 20px 26px -14px #000e}
@@ -550,3 +547,23 @@ a.itile:hover,a.itile:focus-visible{transform:translateY(-5px) rotateX(6deg)}
 .leaders i{width:24px;height:24px;font-size:.62rem}
 .leaders span{font-size:.85rem}
 .sec .cells{margin-top:6px}
+
+.cellband{display:none}
+.cellmini{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:9px 10px 9px 14px;border-radius:999px;color:#fff;background:linear-gradient(120deg,#4d82ff,#7a3fd0 60%,#f76aa6);border:1px solid #ffffff66;box-shadow:inset 0 2px 0 #ffffff66,0 4px 0 #2d1470,0 14px 20px -10px #000a;transition:transform .2s;animation:cmglow 1.6s ease-in-out infinite}
+.cellmini:hover{transform:translateY(-2px)}
+.cmdot{width:12px;height:12px;border-radius:50%;background:#ffd24d;box-shadow:0 0 0 0 #ffd24d;animation:cmdot 1.2s ease-out infinite}
+.cmtxt{display:grid;line-height:1.15}.cmtxt b{font:700 1rem Outfit,sans-serif}.cmtxt small{font-size:.78rem;opacity:.92}
+.cellmini i{font-style:normal;font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px;background:#ffd24d;color:#2a1a00;animation:cmblink 1.2s ease-in-out infinite}
+@keyframes cmdot{70%{box-shadow:0 0 0 10px #ffd24d00}100%{box-shadow:0 0 0 0 #ffd24d00}}
+@keyframes cmblink{50%{opacity:.35}}
+@keyframes cmglow{50%{box-shadow:inset 0 2px 0 #ffffff66,0 4px 0 #2d1470,0 0 22px 4px #a77bffaa}}
+@media(prefers-reduced-motion:reduce){.cellmini,.cmdot,.cellmini i{animation:none}}
+
+/* small homecells card on the Ministries page */
+.cellcard{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:8px 10px 8px 8px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#4d82ff,#7a3fd0 60%,#f76aa6);border:1px solid #ffffff66;box-shadow:inset 0 2px 0 #ffffff66,0 5px 0 #2d1470,0 16px 20px -12px #000a;transition:transform .2s}
+.cellcard:hover{transform:translateY(-3px)}
+.cellcard-ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 1.1rem Outfit,sans-serif;background:radial-gradient(circle at 32% 26%,#ffffffcc,#ffffff30 32%,transparent 48%),linear-gradient(145deg,#4d82ff,#2d1470);border:2px solid #ffffffcc}
+.cellcard-t{display:grid;line-height:1.2}.cellcard-t b{font:700 1.05rem Outfit,sans-serif}.cellcard-t small{font-size:.8rem;opacity:.92}
+.cellcard i{font-style:normal;font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px;background:#ffd24d;color:#3a2600;box-shadow:0 0 0 0 #ffd24dcc;animation:cellblink 1.3s ease-in-out infinite}
+@keyframes cellblink{0%,100%{opacity:1;box-shadow:0 0 0 0 #ffd24dcc}50%{opacity:.55;box-shadow:0 0 0 9px #ffd24d00}}
+@media(prefers-reduced-motion:reduce){.cellcard i{animation:none}}
