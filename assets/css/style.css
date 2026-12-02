@@ -462,3 +462,25 @@ main{overflow-x:clip}
 @media(min-width:601px) and (max-width:1279px){#services{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1280px){#services{grid-template-columns:repeat(4,1fr)}#services>.main-day{grid-column:span 2}}
 @media(max-width:600px){.sec .time.main-day{grid-template-columns:1fr}}
+
+/* Contact and Plan your visit: useful 3D tiles instead of an empty picture frame (a real photo replaces them) */
+.h-contact .stack:not(:has(.filled))::after{display:none}
+.h-contact .stack,.h-services .stack{margin-bottom:0}
+.h-contact .stack .ph:not(.filled),.h-services .stack .ph:not(.filled){aspect-ratio:auto;overflow:visible;background:none;border:0;box-shadow:none;clip-path:none;border-radius:0}
+.infotiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;perspective:900px}
+.itile{--c:#2f7bff;--d:#142f86;position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:110px;padding:16px 18px 16px 74px;border-radius:20px;color:#fff;
+  background:radial-gradient(120% 90% at 0 0,#ffffff30,transparent 55%),linear-gradient(150deg,var(--c),var(--d));border:1px solid #ffffff40;box-shadow:inset 0 2px 0 #ffffff55,0 8px 0 var(--d),0 26px 30px -16px #000;transition:transform .25s}
+a.itile:hover,a.itile:focus-visible{transform:translateY(-5px) rotateX(6deg)}
+.itile:nth-child(2){--c:#25c777;--d:#0b6a3b}.itile:nth-child(3){--c:#ffa826;--d:#8f3d07}.itile:nth-child(4){--c:#ef5a8e;--d:#7d1a56}
+.itile>svg{position:absolute;left:16px;top:50%;translate:0 -50%;width:42px;height:42px;padding:9px;border-radius:50%;background:#00000030;border:1px solid #ffffff4d;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.itile:not(:has(svg))::before{content:"";position:absolute;left:16px;top:50%;translate:0 -50%;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ffffffb0,#ffffff30 35%,#0000003a);border:1px solid #ffffff59}
+.itile b{font:700 1.1rem Outfit,sans-serif}.itile span{font-size:.86rem;color:#fff;opacity:.92;overflow-wrap:anywhere}
+@media(max-width:600px){.infotiles{gap:10px}.itile{min-height:96px;padding:12px 12px 12px 58px}.itile>svg,.itile:not(:has(svg))::before{left:10px;width:36px;height:36px;padding:7px}.itile b{font-size:1rem}.itile span{font-size:.78rem}}
+/* Plan your visit: no empty frame; a welcome photo appears here only once uploaded */
+.h-services .stack .ph:empty{display:none}
+.h-services .wrap.split:not(:has(.filled)){grid-template-columns:1fr}
+.h-contact a.itile{cursor:pointer}
+/* chevron shows the contact tiles are tappable */
+.h-contact a.itile::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid #fff;border-width:2px 2px 0 0;rotate:45deg;opacity:.8;transition:translate .2s}
+.h-contact a.itile:hover::after{translate:4px 0}
+.h-contact a.itile{padding-right:40px}
