@@ -59,7 +59,7 @@ window.CHURCH = {
      photoCaptions: gives one photo its own caption, using its slot name. */
   showPhotoCaptions: false,
   photoCaptions: {
-    // "academy-events-2": "Graduation day, October 2025",
+     "academy-events-2": "Graduation day, October 2025",
   },
    
   /* PHOTO LINKS: paste a direct image link between the quotes for any photo.
