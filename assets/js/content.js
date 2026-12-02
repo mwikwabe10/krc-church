@@ -12,7 +12,7 @@ window.CHURCH = {
   services: [
     { name: "1st Service", day: 0, start: "08:00", end: "10:30", text: "Intercessory prayer, Praise and worship, Word."},
     { name: "2nd Service", day: 0, start: "10:30", end: "13:00", text: "Praise and worship, Word." },
-    { name: "Wednesday Prayer", day: 3, start: "18:30", end: "19:30", text: "Midweek renewal, fellowship and prayer." },
+    { name: "Wednesday Prayer", day: 3, start: "18:00", end: "19:20", text: "Midweek renewal, fellowship and prayer." },
     { name: "Friday Service", day: 5, start: "18:45", end: "20:00", text: "Homecells gathering." }
   ],
 
@@ -38,7 +38,7 @@ window.CHURCH = {
   /* LIVE STREAM AND SOCIAL LINKS */
   facebookPage: "https://www.facebook.com/p/Kenya-Redeemed-Church-Riruta-Oasis-of-Life-100071130693009/",
   academyFacebook: "https://www.facebook.com/share/1Ktnik2McG/",   // Krevia Academy Facebook page link.
-  heroVideoUrl: "",     // optional link to a short looping MP4 for the home cover. Or upload assets/home-hero.mp4
+  heroVideoUrl: "",     // optional link to a short looping MP4 for the home cover. Or upload assets/photos/home-hero.mp4
   logoUrl: "",          // optional link to your logo. Or just upload a file named logo.png into the assets folder.
   logoHideText: false,  // true = hide the church name beside the logo (if your logo already contains the name)
   youtubeChannel: "https://www.youtube.com/@kenyaredeemedchurchriruta3521/streams",     // e.g. "https://www.youtube.com/@YourChannel"

@@ -115,9 +115,16 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const clock = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 const grid = $('#services');
-if (grid) C.services.forEach(s => {
-  const c = el('article', 'card time');
-  c.append(el('span', 'day', DAYS[s.day]), el('strong', '', `${clock(s.start)} – ${clock(s.end)}`), el('h3', '', s.name), el('p', '', s.text));
+/* one card per day: a day with two or more services lists them all in one "main service" card */
+if (grid) [...new Set(C.services.map(s => s.day))].forEach(day => {
+  const list = C.services.filter(s => s.day === day), c = el('article', 'card time');
+  const when = s => `${clock(s.start)} – ${clock(s.end)}`;
+  c.append(el('span', 'day', DAYS[day]));
+  if (list.length === 1) c.append(el('strong', '', when(list[0])), el('h3', '', list[0].name), el('p', '', list[0].text));
+  else {
+    c.classList.add('main-day'); c.append(el('h3', '', `${DAYS[day]} Main Service`));
+    list.forEach(s => { const part = el('div', 'part'); part.append(el('h4', '', s.name), el('strong', '', when(s)), el('p', '', s.text)); c.append(part); });
+  }
   grid.append(c);
 });
 function nextService() {
@@ -269,18 +276,6 @@ $$('form.enquiry').forEach(f => f.addEventListener('submit', ev => {
   else location.href = `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
   $('.status', f).textContent = `Now press send in ${via === 'whatsapp' ? 'WhatsApp' : 'your email app'}. If nothing opened, call ${C.phone}.`;
 }));
-
-/* SACCO calculators */
-if ($('#sOut')) {
-  const v = id => Math.max(0, parseFloat($('#' + id).value) || 0), ksh = n => 'KSh ' + Math.round(n).toLocaleString('en-KE');
-  const run = () => {
-    $('#sOut').textContent = ksh(v('sMonthly') * Math.floor(v('sMonths')));
-    const p = v('lAmount'), r = v('lRate') / 100, n = Math.floor(v('lMonths')), m = !p || !n ? 0 : r ? p * r / (1 - Math.pow(1 + r, -n)) : p / n;
-    $('#lOut').textContent = ksh(m) + ' a month';
-    $('#lTotal').textContent = m ? `Total ${ksh(m * n)}, interest ${ksh(m * n - p)}` : 'Enter an amount and months.';
-  };
-  $$('.calc input').forEach(i => i.oninput = run); run();
-}
 
 /* back to top */
 $('#totop')?.addEventListener('click', () => window.scrollTo({ top: 0 }));
