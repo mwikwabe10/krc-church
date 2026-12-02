@@ -11,9 +11,9 @@ window.CHURCH = {
   /* Weekly services. day: 0 = Sunday ... 6 = Saturday. Times use 24-hour clock. */
   services: [
     { name: "1st Service", day: 0, start: "08:00", end: "10:30", text: "Intercessory prayer, Praise and worship, Word."},
-    {name: "2nd Service",       day: 0, start: "10:30", end: "13:00", text: "Praise and worship, Word." },
-    { name: "Wednesday Prayer",        day: 3, start: "18:30", end: "19:30", text: "Midweek renewal, fellowship and prayer." },
-    { name: "Friday Service",        day: 5, start: "18:45", end: "20:00", text: "Homecells gathering." }
+    { name: "2nd Service", day: 0, start: "10:30", end: "13:00", text: "Praise and worship, Word." },
+    { name: "Wednesday Prayer", day: 3, start: "18:30", end: "19:30", text: "Midweek renewal, fellowship and prayer." },
+    { name: "Friday Service", day: 5, start: "18:45", end: "20:00", text: "Homecells gathering." }
   ],
 
   /* GIVING. Type the numbers between the quotes. Empty numbers show "to be added".
@@ -37,7 +37,10 @@ window.CHURCH = {
 
   /* LIVE STREAM AND SOCIAL LINKS */
   facebookPage: "https://www.facebook.com/p/Kenya-Redeemed-Church-Riruta-Oasis-of-Life-100071130693009/",
-  academyFacebook: "https://www.facebook.com/share/1Ktnik2McG/",   // Krevia Academy Facebook page link. Paste it here; buttons appear on the Academy pages.
+  academyFacebook: "https://www.facebook.com/share/1Ktnik2McG/",   // Krevia Academy Facebook page link.
+  heroVideoUrl: "",     // optional link to a short looping MP4 for the home cover. Or upload assets/home-hero.mp4
+  logoUrl: "",          // optional link to your logo. Or just upload a file named logo.png into the assets folder.
+  logoHideText: false,  // true = hide the church name beside the logo (if your logo already contains the name)
   youtubeChannel: "https://www.youtube.com/@kenyaredeemedchurchriruta3521/streams",     // e.g. "https://www.youtube.com/@YourChannel"
   live: {
     youtubeVideo: "https://www.youtube.com/watch?v=L9c0uAVHvdY",     // link of today's YouTube live video
@@ -48,20 +51,19 @@ window.CHURCH = {
   /* SERMONS. Newest first. Copy one line, remove the // and fill it in.
      url can be a YouTube or Facebook video link. date is YYYY-MM-DD. */
   sermons: [
-{ title: "God's Mercy", speaker: "Pst. Vivian", date: "2026-11-22", series: "Mercy", url: "https://www.youtube.com/watch?v=pc-5BmagG9E" },
-   
- { title: "Faith-Believing what God has promised", speaker: "Eld. Hon. Cosmas", date: "2026-09-27", series: "Faith", url: "https://www.youtube.com/watch?v=88nGeoq-edw&t=1014s" },
-  
+    { title: "God's Mercy", speaker: "Pst. Vivian", date: "2026-11-22", series: "Mercy", url: "https://www.youtube.com/watch?v=pc-5BmagG9E" },
+    { title: "Faith-Believing what God has promised", speaker: "Eld. Hon. Cosmas", date: "2026-09-27", series: "Faith", url: "https://www.youtube.com/watch?v=88nGeoq-edw&t=1014s" },
   ],
 
-/* PHOTO CAPTIONS: the text under a photo when it is opened large.
+  /* PHOTO CAPTIONS: the text under a photo when it is opened large.
      showPhotoCaptions: false hides the default labels (like "School event 2").
-     photoCaptions: gives one photo its own caption, using its slot name. */
+     photoCaptions: gives one photo its own caption, using its slot name.
+     A photo with its own caption always shows it. */
   showPhotoCaptions: false,
   photoCaptions: {
-     "academy-events-2": "Graduation day, October 2025",
+    // "academy-events-2": "Graduation day, October 2025",
   },
-   
+
   /* PHOTO LINKS: paste a direct image link between the quotes for any photo.
      A link here is used instead of a file in assets/photos. Leave "" to skip.
      The link must open the picture itself (usually ends in .jpg/.png/.webp). */
@@ -173,6 +175,7 @@ window.CHURCH = {
     "ministries-hero": "",   // Ministries together
     "ministry-children": "",   // Children's Ministry
     "ministry-men": "",   // Men of Destiny (MOD)
+    "ministry-ushering": "",   // Ushering Ministry
     "ministry-women": "",   // Virtuous Daughters (VD)
     "ministry-worship": "",   // Worship Ministry
     "ministry-youth": "",   // Visionary Kings & Queens (VKQs)
@@ -197,15 +200,15 @@ window.CHURCH = {
     "men-7": "",   // Men of Destiny 7
     "men-8": "",   // Men of Destiny 8
 
-    // ministry-teaching-discipleship-ministry.html
-    "teaching-1": "",   // Teaching & Discipleship Ministry 1
-    "teaching-2": "",   // Teaching & Discipleship Ministry 2
-    "teaching-3": "",   // Teaching & Discipleship Ministry 3
-    "teaching-4": "",   // Teaching & Discipleship Ministry 4
-    "teaching-5": "",   // Teaching & Discipleship Ministry 5
-    "teaching-6": "",   // Teaching & Discipleship Ministry 6
-    "teaching-7": "",   // Teaching & Discipleship Ministry 7
-    "teaching-8": "",   // Teaching & Discipleship Ministry 8
+    // ministry-ushering-ministry.html
+    "ushering-1": "",   // Ushering Ministry 1
+    "ushering-2": "",   // Ushering Ministry 2
+    "ushering-3": "",   // Ushering Ministry 3
+    "ushering-4": "",   // Ushering Ministry 4
+    "ushering-5": "",   // Ushering Ministry 5
+    "ushering-6": "",   // Ushering Ministry 6
+    "ushering-7": "",   // Ushering Ministry 7
+    "ushering-8": "",   // Ushering Ministry 8
 
     // ministry-virtuous-daughters-vd.html
     "women-1": "",   // Virtuous Daughters 1
@@ -277,7 +280,7 @@ window.CHURCH = {
   leaderNames: {
     "associate-pastor-1": "Pst. Mrs. Cosmas",
     "associate-pastor-2": "Pst. Sandei",
-    "associate-pastor-3": "Pst. ",
+    "associate-pastor-3": "",
     "associate-pastor-4": "Pst. Vivian",
     "elder-1": "Eld. Hon. Cosmas Ayecko",
     "elder-2": "Eld. Zacharia Mwai",
