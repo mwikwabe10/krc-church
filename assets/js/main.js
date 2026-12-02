@@ -170,7 +170,8 @@ function embed(url, title) {
 const player = $('#player');
 if (player) {
   const L = C.live, sources = [];
-  if (ytId(L.youtubeVideo)) sources.push(['YouTube', () => embed(L.youtubeVideo, 'Live service on YouTube')]);
+  //if (ytId(L.youtubeVideo)) sources.push(['YouTube', () => embed(L.youtubeVideo, 'Live service on YouTube')]);
+  if (ytId(L.youtubeVideo)) sources.push(['YouTube', () => frame('https://www.youtube.com/embed/' + ytId(L.youtubeVideo) + (L.loop ? '?loop=1&playlist=' + ytId(L.youtubeVideo) : ''), 'Live service on YouTube')]);
   else if (/^UC[\w-]{22}$/.test(L.youtubeChannelId)) sources.push(['YouTube', () => frame('https://www.youtube.com/embed/live_stream?channel=' + L.youtubeChannelId, 'Live service on YouTube')]);
   if (isFb(L.facebookVideo)) sources.push(['Facebook', () => embed(L.facebookVideo, 'Live service on Facebook')]);
   /* the player shows from 30 minutes before a service until 1 hour after it ends (Nairobi time); the rest of the week visitors see a friendly message */
