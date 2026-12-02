@@ -93,7 +93,7 @@ if (heroBox) {
     heroBox.style.backgroundImage = `url("${img.src}")`; heroBox.classList.add('on');
     if (/\.gif(\?|$)/i.test(img.src)) heroBox.classList.add('gif');
   });
-  const vids = still ? [] : [C.heroVideoUrl, `assets/photos/${name}.mp4`, `assets/photos/${name}.webm`, `assets/${name}.mp4`, `assets/${name}.webm`].filter(Boolean);
+  const vids = still ? [] : [C.heroVideoUrl, `assets/photos/${name}.mp4`, `assets/photos/${name}.webm`, `assets/${name}.mp4`, `assets/${name}.webm`].filter(Boolean).map(u => /^https?:/.test(u) || !C.heroVersion ? u : u + '?v=' + encodeURIComponent(C.heroVersion));
   (function nextVideo(i) {
     if (i >= vids.length) return showPicture();
     const v = document.createElement('video');

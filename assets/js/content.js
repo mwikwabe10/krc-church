@@ -73,6 +73,7 @@ window.CHURCH = {
   /* LIVE STREAM AND SOCIAL LINKS */
   facebookPage: "https://www.facebook.com/p/Kenya-Redeemed-Church-Riruta-Oasis-of-Life-100071130693009/",
   academyFacebook: "https://www.facebook.com/share/1Ktnik2McG/",   // Krevia Academy Facebook page link.
+  heroVersion: "1",     // change this number (2, 3...) each time you replace home-hero.mp4, so visitors see the new video and not an old saved copy
   heroVideoUrl: "",     // optional link to a short looping MP4 for the home cover. Or upload assets/photos/home-hero.mp4
   logoUrl: "",          // optional link to your logo. Or just upload a file named logo.png into the assets folder.
   logoHideText: false,  // true = hide the church name beside the logo (if your logo already contains the name)
