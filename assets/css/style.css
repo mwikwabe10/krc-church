@@ -484,3 +484,26 @@ a.itile:hover,a.itile:focus-visible{transform:translateY(-5px) rotateX(6deg)}
 .h-contact a.itile::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid #fff;border-width:2px 2px 0 0;rotate:45deg;opacity:.8;transition:translate .2s}
 .h-contact a.itile:hover::after{translate:4px 0}
 .h-contact a.itile{padding-right:40px}
+
+/* ===== Enquiry forms: dark glass 3D panel with inset fields and glowing focus ===== */
+.sec form.enquiry{position:relative;overflow:hidden;isolation:isolate;max-width:860px;padding:34px 34px 30px;gap:18px 20px;color:#fff;border-radius:28px;border:1px solid #ffffff3d;
+  background:radial-gradient(90% 60% at 0 0,#4d82ff38,transparent 60%),radial-gradient(70% 60% at 100% 100%,#f0529c30,transparent 60%),linear-gradient(160deg,#17297a,#0b1546 75%);
+  box-shadow:inset 0 2px 0 #ffffff4d,0 12px 0 #060d33,0 44px 50px -20px #000}
+.sec form.enquiry::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#4d82ff,#2de2c8,#ffb326,#f0529c)}
+.sec form.enquiry::after{content:"";position:absolute;z-index:-1;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff30,#ffffff08 55%,transparent 70%);box-shadow:0 0 0 22px #ffffff08,0 0 0 48px #ffffff05}
+.sec form.enquiry label{color:#fff;font-size:.86rem;font-weight:600;letter-spacing:.01em}
+.sec form.enquiry :is(input,select,textarea){color:#fff;background:#050b2e99;border:1px solid #ffffff2e;border-radius:14px;padding:13px 15px;font-size:1rem;
+  box-shadow:inset 0 3px 8px #0009,0 1px 0 #ffffff26;transition:border-color .2s,box-shadow .2s,background .2s,transform .2s}
+.sec form.enquiry :is(input,select,textarea):hover{border-color:#ffffff66}
+.sec form.enquiry :is(input,select,textarea):focus{outline:0;background:#050b2ecc;border-color:#ffd24d;transform:translateY(-2px);box-shadow:inset 0 3px 8px #0009,0 0 0 4px #ffd24d40,0 12px 22px -10px #000}
+.sec form.enquiry select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffd24d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:13px}
+.sec form.enquiry select option{color:#111a44;background:#fff}
+.sec form.enquiry ::placeholder{color:#ffffff80}
+.sec form.enquiry textarea{min-height:130px;resize:vertical}
+.sec form.enquiry .row.full{margin-top:4px}
+.sec form.enquiry p,.sec form.enquiry .small{color:#dbe2fa;font-size:.85rem}
+.sec form.enquiry .status{color:#7cf0b0}
+.sec form.enquiry .ghost:not(.off){--c1:#ffffff30;--c2:#ffffff0d;--edge:#ffffff1f;--txt:#fff;text-shadow:0 1px 1px #00000040}
+.sec form.enquiry :is(input,select,textarea):user-invalid{border-color:#ff6b8a;box-shadow:inset 0 3px 8px #0009,0 0 0 3px #ff6b8a40}
+@media(max-width:600px){.sec form.enquiry{padding:26px 20px 22px;border-radius:22px}}
