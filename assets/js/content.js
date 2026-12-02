@@ -12,9 +12,26 @@ window.CHURCH = {
   services: [
     { name: "1st Service", day: 0, start: "08:00", end: "10:30", text: "Intercessory prayer, Praise and worship, Word."},
     { name: "2nd Service", day: 0, start: "10:30", end: "13:00", text: "Praise and worship, Word." },
-    { name: "Wednesday Prayer", day: 3, start: "18:30", end: "19:30", text: "Midweek renewal, fellowship and prayer." },
+    { name: "Wednesday Prayer", day: 3, start: "18:00", end: "19:20", text: "Midweek renewal, fellowship and prayer." },
     { name: "Friday Service", day: 5, start: "18:45", end: "20:00", text: "Homecells gathering." }
   ],
+
+  /* QUESTIONS shown on the website. To edit, change the text between the quotes.
+     To add one, copy a whole line { q: "...", a: "..." }, paste it below, and change the words.
+     To remove one, delete its line. Keep the quotes and the commas.
+     "visit" appears on the Plan your visit page, "sacco" on the Kabiria Uzima SACCO page. */
+  questions: {
+    visit: [
+      { q: "Where is the church?", a: "In Riruta, Nairobi. Use the directions button or call us." },
+      { q: "Is there something for children?", a: "Yes. Children’s Church runs during the 2nd Service." },
+      { q: "Can I watch online?", a: "Yes. See the Live page." }
+    ],
+    sacco: [
+      { q: "Who can join?", a: "Church members and the wider Riruta community. Ask the desk about eligibility." },
+      { q: "What does it cost?", a: "Ask for current entry fees, share capital and minimum savings." },
+      { q: "When can I borrow?", a: "This depends on SACCO rules. Please ask the desk." }
+    ]
+  },
 
   /* GIVING. Type the numbers between the quotes. Empty numbers show "to be added".
      Have the treasurer check every digit, then send a small test payment. */

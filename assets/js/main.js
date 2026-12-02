@@ -336,3 +336,10 @@ if (wtabs.length) {
   const asked = wtabs.find(t => t.dataset.g === location.hash.slice(1));   /* welfare.html#vd opens VD */
   if (asked) choose(asked);
 }
+
+/* common questions: filled from content.js (questions); the written-in answers stay if none are listed */
+$$('[data-faq]').forEach(box => {
+  const items = ((C.questions || {})[box.dataset.faq] || []).filter(x => x && x.q && x.a);
+  if (!items.length) return;
+  box.replaceChildren(...items.map(x => { const d = el('details'), s = el('summary', '', x.q); d.append(s, el('p', '', x.a)); return d; }));
+});
