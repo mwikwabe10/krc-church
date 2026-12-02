@@ -173,7 +173,6 @@ window.CHURCH = {
     "ministries-hero": "",   // Ministries together
     "ministry-children": "",   // Children's Ministry
     "ministry-men": "",   // Men of Destiny (MOD)
-    "ministry-teaching": "",   // Teaching & Discipleship Ministry
     "ministry-women": "",   // Virtuous Daughters (VD)
     "ministry-worship": "",   // Worship Ministry
     "ministry-youth": "",   // Visionary Kings & Queens (VKQs)
