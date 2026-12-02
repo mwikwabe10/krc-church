@@ -43,8 +43,8 @@ window.CHURCH = {
   logoHideText: false,  // true = hide the church name beside the logo (if your logo already contains the name)
   youtubeChannel: "https://www.youtube.com/@kenyaredeemedchurchriruta3521/streams",     // e.g. "https://www.youtube.com/@YourChannel"
   live: {
-    //youtubeVideo: "https://www.youtube.com/watch?v=L9c0uAVHvdY",     // link of today's YouTube live video
-    youtubeChannelId: "UCmbMoeGuv3zNllEfbY_8DcA", // OR the channel ID starting "UC..." (shows whatever is live)
+    youtubeVideo: "https://www.youtube.com/watch?v=L9c0uAVHvdY",     // link of today's YouTube live video
+    youtubeChannelId: "", // OR the channel ID starting "UC..." (shows whatever is live)
     facebookVideo: "https://www.facebook.com/100071130693009/videos/1492978956118051"     // link of today's Facebook live video
   },
 
