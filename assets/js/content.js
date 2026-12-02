@@ -280,7 +280,7 @@ window.CHURCH = {
   leaderNames: {
     "associate-pastor-1": "Pst. Mrs. Cosmas",
     "associate-pastor-2": "Pst. Sandei",
-    "associate-pastor-3": "",
+    "associate-pastor-3": "Pst. Augustine",
     "associate-pastor-4": "Pst. Vivian",
     "elder-1": "Eld. Hon. Cosmas Ayecko",
     "elder-2": "Eld. Zacharia Mwai",
