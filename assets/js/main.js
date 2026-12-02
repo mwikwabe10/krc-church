@@ -94,8 +94,9 @@ if (heroBox) {
     if (/\.gif(\?|$)/i.test(img.src)) heroBox.classList.add('gif');
   });
   const vids = still ? [] : [C.heroVideoUrl, `assets/photos/${name}.mp4`, `assets/photos/${name}.webm`, `assets/${name}.mp4`, `assets/${name}.webm`].filter(Boolean).map(u => /^https?:/.test(u) || !C.heroVersion ? u : u + '?v=' + encodeURIComponent(C.heroVersion));
+  const hero = heroBox.closest('.hero'); if (hero && vids.length) hero.classList.add('vidwait');   /* no 3D scene flash while the video loads */
   (function nextVideo(i) {
-    if (i >= vids.length) return showPicture();
+    if (i >= vids.length) { if (hero) hero.classList.remove('vidwait'); return showPicture(); }
     const v = document.createElement('video');
     v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
     v.onloadeddata = () => { heroBox.replaceChildren(v); heroBox.classList.add('on', 'vid'); v.play().catch(() => {}); };

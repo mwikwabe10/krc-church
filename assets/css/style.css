@@ -577,3 +577,5 @@ a.itile:hover,a.itile:focus-visible{transform:translateY(-5px) rotateX(6deg)}
 .tools .btn.gold:not(.off){--c1:#3ddc84;--c2:#0f9d4f;--edge:#075c2e;--glow:#1fbf6b99;--txt:#fff;text-shadow:0 1px 1px #00000055}
 #nav .navgive{background:linear-gradient(#3ddc84,#0f9d4f);color:#fff;border-radius:12px;font-weight:700;text-align:center}
 .legal{text-align:center}.legal *{margin-inline:auto}
+
+.hero.vidwait canvas{display:none}.hero.vidwait{background:#061030}
