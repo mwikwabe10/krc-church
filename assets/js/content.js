@@ -82,7 +82,7 @@ window.CHURCH = {
     alwaysShow: false,    // true = always show the video player, even outside service times
    //youtubeVideo: "https://basepic.com/vEqN24ZU/Church-Livestream-Waiting-Animation.gif ",loop: true,     // link of today's YouTube live video
     youtubeChannelId: "UCmbMoeGuv3zNllEfbY_8DcA", // OR the channel ID starting "UC..." (shows whatever is live)
-    facebookVideo: "https://www.facebook.com/share/v/1EMPSifmaY/"     // link of today's Facebook live video
+    facebookVideo: ""     // link of today's Facebook live video
   },
 
   /* SERMONS. Newest first. Copy one line, remove the // and fill it in.
