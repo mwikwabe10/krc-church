@@ -80,9 +80,9 @@ window.CHURCH = {
   youtubeChannel: "https://www.youtube.com/@kenyaredeemedchurchriruta3521/streams",     // e.g. "https://www.youtube.com/@YourChannel"
   live: {
     alwaysShow: false,    // true = always show the video player, even outside service times
-   //youtubeVideo: "https://basepic.com/vEqN24ZU/Church-Livestream-Waiting-Animation.gif ",loop: true,     // link of today's YouTube live video
+   youtubeVideo: "https://basepic.com/vEqN24ZU/Church-Livestream-Waiting-Animation.gif ",loop: true,     // link of today's YouTube live video
     youtubeChannelId: "UCmbMoeGuv3zNllEfbY_8DcA", // OR the channel ID starting "UC..." (shows whatever is live)
-    facebookVideo: ""     // link of today's Facebook live video
+    facebookVideo: "https://www.facebook.com/share/v/1CSzJqoE68/"     // link of today's Facebook live video
   },
 
   /* SERMONS. Newest first. Copy one line, remove the // and fill it in.
